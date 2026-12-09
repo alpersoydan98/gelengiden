@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>GELENGİDEN - Kampüste</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #0b0f19;
+      margin: 0;
+    }
+
+    /* Hand-lettered playful logo font approximation matching GELENGIDEN */
+    .font-gelengi {
+      font-family: 'Trebuchet MS', 'Comic Sans MS', 'Segoe UI', sans-serif;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+
+    .bg-gelengi-splash {
+      background: linear-gradient(180deg, #5651CB 0%, #443EB8 55%, #342DA1 100%);
+    }
+
+    .bg-gelengi-header {
+      background-color: #5550C4;
+    }
+
+    .bg-gelengi-card {
+      background: linear-gradient(90deg, #E2E0F7 0%, #EFEFFA 55%, #F6F6FC 100%);
+    }
+
+    .bg-gelengi-strip {
+      background-color: #EAE8FA;
+    }
+
+    .btn-gelengi-purple {
+      background-color: #6B65D3;
+      color: #ffffff;
+    }
+
+    .btn-gelengi-navy {
+      background-color: #161365;
+      color: #ffffff;
+    }
+
+    .mobile-scroll::-webkit-scrollbar {
+      width: 0px;
+      height: 0px;
+    }
+
+    /* Responsive: Real phone = 100% fullscreen native layout */
+    @media (max-width: 640px) {
+      body {
+        padding: 0 !important;
+        background-color: #ffffff !important;
+      }
+      .desktop-toolbar {
+        display: none !important;
+      }
+      .phone-frame {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .phone-display {
+        border-radius: 0 !important;
+      }
+      .phone-hardware {
+        display: none !important;
+      }
+      .mobile-screen-pill {
+        display: flex !important;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .mobile-screen-pill {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-900 min-h-screen py-4 px-2 flex flex-col items-center justify-start select-none">
+
+  <!-- ========================================================= -->
+  <!-- DESKTOP TOP CONTROLLER (19 Screens Exact Switcher)        -->
+  <!-- ========================================================= -->
+  <div class="desktop-toolbar w-full max-w-[400px] mb-3 bg-slate-900 border border-slate-800 rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-xl">
+    <div class="flex items-center gap-2">
+      <button onclick="stepScreen(-1)" title="Önceki Ekran" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center cursor-pointer">◀</button>
+      <select id="screen-select-desktop" onchange="goScreen(this.value)" class="bg-slate-800 text-indigo-200 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none cursor-pointer max-w-[235px]">
+        <option value="s1">1. Açılış (Gelengiden Kampüste)</option>
+        <option value="s2">2. Hesap Oluştur</option>
+        <option value="s3">3. Giriş</option>
+        <option value="s4" selected>4. Anasayfa (Kirala & Satın al)</option>
+        <option value="s5">5. Arama (Geçmiş Aramalarım)</option>
+        <option value="s6">6. İhtiyaç İlanları</option>
+        <option value="s7">7. Ev Paylaşımı</option>
+        <option value="s8">8. Ürün Detay (Mukavemet Kitabı)</option>
+        <option value="s9">9. Sohbet Listesi</option>
+        <option value="s10">10. Canlı Sohbet (@recebindolabı)</option>
+        <option value="s11">11. İlan Ver (Fotoğraf Seç)</option>
+        <option value="s12">12. Ürün Bilgileri</option>
+        <option value="s13">13. Kiralama Güvenliği (Video Uyarısı)</option>
+        <option value="s14">14. Kiralama Güvenliği (Onay Bekleniyor)</option>
+        <option value="s15">15. Kiralama Güvenliği (Onaylandı / Teslim)</option>
+        <option value="s16">16. Profil Menüsü (@alpersoydan)</option>
+        <option value="s17">17. İlanlarım (Geçmiş)</option>
+        <option value="s18">18. Bildirimler</option>
+        <option value="s19">19. İlanlarım (Arşiv)</option>
+      </select>
+      <button onclick="stepScreen(1)" title="Sonraki Ekran" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center cursor-pointer">▶</button>
+    </div>
+    <span id="screen-counter" class="text-[11px] font-bold text-indigo-300 pr-1">4/19</span>
+  </div>
+
+  <!-- Mobile quick pill (visible only on small screens) -->
+  <div class="mobile-screen-pill fixed bottom-16 right-2 z-50 bg-slate-900/85 text-white px-2 py-1 rounded-full text-[11px] font-bold shadow-lg border border-slate-700 items-center gap-1">
+    <select id="screen-select-mobile" onchange="goScreen(this.value)" class="bg-transparent text-white text-[11px] outline-none">
+      <option value="s1" class="text-black">1. Açılış</option>
+      <option value="s2" class="text-black">2. Kayıt</option>
+      <option value="s3" class="text-black">3. Giriş</option>
+      <option value="s4" class="text-black" selected>4. Anasayfa</option>
+      <option value="s5" class="text-black">5. Arama</option>
+      <option value="s6" class="text-black">6. İhtiyaç</option>
+      <option value="s7" class="text-black">7. Ev Paylaşımı</option>
+      <option value="s8" class="text-black">8. Ürün Detay</option>
+      <option value="s9" class="text-black">9. Sohbet</option>
+      <option value="s10" class="text-black">10. Mesajlaşma</option>
+      <option value="s11" class="text-black">11. İlan Foto</option>
+      <option value="s12" class="text-black">12. Ürün Bilgileri</option>
+      <option value="s13" class="text-black">13. Güvenlik 1</option>
+      <option value="s14" class="text-black">14. Güvenlik 2</option>
+      <option value="s15" class="text-black">15. Güvenlik 3</option>
+      <option value="s16" class="text-black">16. Profil</option>
+      <option value="s17" class="text-black">17. İlanlarım</option>
+      <option value="s18" class="text-black">18. Bildirimler</option>
+      <option value="s19" class="text-black">19. Arşiv</option>
+    </select>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- IPHONE / SMARTPHONE FRAME (Exact Proportions 375x812)     -->
+  <!-- ========================================================= -->
+  <div class="phone-frame relative w-[375px] h-[800px] bg-black rounded-[48px] p-[10px] shadow-[0_25px_65px_-15px_rgba(0,0,0,0.9)] border-[3px] border-slate-700 flex flex-col overflow-hidden">
+    
+    <!-- Hardware Dynamic Notch -->
+    <div class="phone-hardware absolute top-[10px] left-1/2 -translate-x-1/2 w-[110px] h-[20px] bg-black rounded-b-2xl z-50 flex items-center justify-center gap-2">
+      <div class="w-8 h-1 bg-slate-800 rounded-full"></div>
+      <div class="w-2 h-2 rounded-full bg-slate-900 border border-slate-800"></div>
+    </div>
+
+    <!-- Display Surface -->
+    <div class="phone-display relative w-full h-full bg-white rounded-[38px] overflow-hidden flex flex-col">
+
+      <!-- ===================================================== -->
+      <!-- STATUS BAR (Exact: 17:32 | Signal, Wifi, Battery)     -->
+      <!-- ===================================================== -->
+      <div id="app-status-bar" class="h-[34px] px-5 pt-1.5 flex items-center justify-between text-[12px] font-semibold z-40 shrink-0 transition-colors bg-[#5550C4] text-white">
+        <span class="tracking-tight font-bold">17:32</span>
+        <div class="flex items-center gap-1.5">
+          <!-- Signal Bars -->
+          <svg class="w-4 h-3 fill-current" viewBox="0 0 20 14">
+            <rect x="1" y="10" width="3" height="4" rx="0.8"/>
+            <rect x="6" y="7" width="3" height="7" rx="0.8"/>
+            <rect x="11" y="4" width="3" height="10" rx="0.8"/>
+            <rect x="16" y="1" width="3" height="13" rx="0.8"/>
+          </svg>
+          <!-- Wifi -->
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 12.9 9.5 12 12 12s4.7.9 6.3 2.3l1.4-1.4C17.6 11 14.9 10 12 10s-5.6 1-7.7 2.9zM1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.6 7.4 16 6 12 6S4.4 7.4 1.5 10.1z"/>
+          </svg>
+          <!-- Battery -->
+          <svg class="w-5 h-3.5" viewBox="0 0 26 14">
+            <rect x="1" y="2" width="20" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="3" y="4" width="14" height="6" rx="1" fill="currentColor"/>
+            <rect x="22.5" y="5" width="2" height="4" rx="0.8" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- SCREENS MOUNT AREA                                    -->
+      <!-- ===================================================== -->
+      <div class="flex-1 relative overflow-hidden flex flex-col">
+
+        <!-- =================================================== -->
+        <!-- PAGE 1: SPLASH (GELENGIDEN Kampüste)                -->
+        <!-- =================================================== -->
+        <div id="s1" onclick="goScreen('s3')" class="screen-node absolute inset-0 bg-gelengi-splash flex flex-col items-center justify-center text-white cursor-pointer hidden">
+          <div class="flex flex-col items-center -mt-10">
+            <!-- Exact Gelengi Mascot SVG -->
+            <div class="w-40 h-56" data-mascot="large"></div>
+            <div class="font-gelengi text-[34px] tracking-wide mt-4 text-white">GELENGIDEN</div>
+            <div class="text-[15px] font-bold text-white mt-5">Kampüste</div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 2: HESAP OLUŞTUR                               -->
+        <!-- =================================================== -->
+        <div id="s2" class="screen-node absolute inset-0 bg-gelengi-splash flex flex-col items-center px-8 pt-2 text-white overflow-y-auto mobile-scroll hidden">
+          <div class="w-32 h-44 shrink-0" data-mascot="large"></div>
+          <h1 class="text-[30px] font-extrabold tracking-tight mt-1">Hesap Oluştur</h1>
+          <button onclick="goScreen('s3')" class="text-[11px] text-white/90 mt-0.5 mb-5 hover:underline">Zaten kayıtlımısınız?</button>
+
+          <div class="w-full space-y-3.5">
+            <div>
+              <label class="block text-[10px] tracking-[0.14em] uppercase text-white/90 mb-1 pl-1">NAME</label>
+              <input type="text" value="Alper Soydan" class="w-full h-11 rounded-2xl bg-white/35 px-4 text-[14px] text-white placeholder-white/80 outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.14em] uppercase text-white/90 mb-1 pl-1">EMAIL</label>
+              <input type="email" value="1031640564@erciyes.edu.tr" class="w-full h-11 rounded-2xl bg-white/35 px-4 text-[14px] text-white placeholder-white/80 outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.14em] uppercase text-white/90 mb-1 pl-1">PASSWORD</label>
+              <input type="password" value="123456" class="w-full h-11 rounded-2xl bg-white/35 px-4 text-[14px] text-white placeholder-white/80 outline-none tracking-widest">
+            </div>
+            <div class="pt-2">
+              <button onclick="goScreen('s4')" class="w-full h-12 rounded-2xl border-2 border-white bg-transparent text-white font-medium text-[15px] active:scale-98 transition">
+                Üye ol
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 3: GİRİŞ                                       -->
+        <!-- =================================================== -->
+        <div id="s3" class="screen-node absolute inset-0 bg-gelengi-splash flex flex-col items-center px-8 pt-3 text-white overflow-y-auto mobile-scroll hidden">
+          <div class="w-36 h-48 shrink-0" data-mascot="large"></div>
+          <h1 class="text-[36px] font-extrabold tracking-tight mt-1">Giriş</h1>
+          <p class="text-[11px] text-white/90 mt-0.5 mb-6">Oturum aç ve devam et</p>
+
+          <div class="w-full space-y-4">
+            <div>
+              <label class="block text-[10px] tracking-[0.14em] uppercase text-white/90 mb-1 pl-1">EMAIL</label>
+              <input type="email" value="1031640564@erciyes.edu.tr" class="w-full h-12 rounded-2xl bg-white/35 px-4 text-[14px] text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.14em] uppercase text-white/90 mb-1 pl-1">PASSWORD</label>
+              <input type="password" value="123456" class="w-full h-12 rounded-2xl bg-white/35 px-4 text-[14px] text-white outline-none tracking-widest">
+            </div>
+            <div class="pt-1">
+              <button onclick="goScreen('s4')" class="w-full h-12 rounded-2xl border-2 border-white bg-transparent text-white font-medium text-[15px] active:scale-98 transition">
+                Giriş
+              </button>
+            </div>
+            <div class="text-center pt-2 space-y-2">
+              <button onclick="alert('Şifre sıfırlama bağlantısı 1031640564@erciyes.edu.tr adresine gönderildi.')" class="block mx-auto text-[11px] text-white/90 hover:underline">Şifremi unuttum</button>
+              <button onclick="goScreen('s2')" class="block mx-auto text-[11px] text-white/75 hover:underline">Hesabın yok mu? Hesap Oluştur</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 4: ANASAYFA (Kirala & Satın al)                -->
+        <!-- =================================================== -->
+        <div id="s4" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden">
+          <!-- Purple Top Header -->
+          <div class="bg-gelengi-header px-3 pt-1 pb-3 shrink-0">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <div class="w-8 h-10" data-mascot="small"></div>
+                <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+              </div>
+              <div class="flex items-center gap-3 pr-1">
+                <!-- Bell with yellow dot -->
+                <button onclick="goScreen('s18')" class="relative text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                  <span class="absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
+                </button>
+                <!-- Cart -->
+                <button onclick="goScreen('s17')" class="text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </button>
+              </div>
+            </div>
+            <!-- White Pill Search Bar -->
+            <div onclick="goScreen('s5')" class="bg-white rounded-full h-9 px-3.5 flex items-center gap-2 text-slate-400 cursor-pointer shadow-sm">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span class="text-[13px]">Search here ...</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Content -->
+          <div class="flex-1 overflow-y-auto mobile-scroll pb-20">
+            <!-- 3 Main Mode Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 px-2.5 pt-2.5">
+              <button onclick="goScreen('s4')" class="py-1.5 rounded-full bg-[#5550C4] text-white text-[12px] font-semibold">Kirala &amp; Satın al</button>
+              <button onclick="goScreen('s6')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">İhtiyaç İlanları</button>
+              <button onclick="goScreen('s7')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">Ev Paylaşımı</button>
+            </div>
+
+            <!-- 6 Category Circles -->
+            <div class="grid grid-cols-6 gap-1 px-2 pt-3 pb-2 text-center">
+              <button onclick="filterHomeCat('all')" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5zm4 7v2m12-2v2"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Ev &amp; Yaşam</span>
+              </button>
+              <button onclick="filterHomeCat('Kitap')" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Kitap</span>
+              </button>
+              <button onclick="filterHomeCat('Kırtasiye')" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 11h10v9a1 1 0 01-1 1H8a1 1 0 01-1-1v-9zm1-7l2 7m4-7l-1 7m3-6l-1 6"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Kırtasiye</span>
+              </button>
+              <button onclick="filterHomeCat('Teknoloji')" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 18h20"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Teknoloji</span>
+              </button>
+              <button onclick="filterHomeCat('Giyim')" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6a2 2 0 10-2-2c0 1.5 2 2 2 3l-8 5.5a1 1 0 00.5 1.8h15a1 1 0 00.5-1.8L12 7z"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Giyim</span>
+              </button>
+              <button onclick="filterHomeCat('all')" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#161365]">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Diğer</span>
+              </button>
+            </div>
+
+            <!-- Banner Card -->
+            <div class="mx-2.5 mt-1 bg-[#EFEFFD] rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
+              <div class="pr-2">
+                <div class="text-[17px] font-extrabold text-[#161365] leading-snug">Üniversite hayatında<br>sürdürülebilir alışveriş!</div>
+                <div class="text-[12px] text-[#5550C4] font-medium mt-1 leading-snug">İhtiyacın olan her şey<br>Kampüsümden’de.</div>
+              </div>
+              <!-- Megaphone SVG -->
+              <svg class="w-20 h-20 shrink-0 text-[#4842B8]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 64 64">
+                <path d="M14 28l28-14v32L14 32v-4z" fill="#E3E1FA" stroke="#4842B8" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M14 27h-4a3 3 0 00-3 3v2a3 3 0 003 3h4v-8z" stroke="#4842B8" stroke-width="2"/>
+                <path d="M20 35l3 14h6l-3-12" stroke="#4842B8" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M48 22l7-4M49 30h9M48 38l7 4" stroke="#4842B8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Section Title -->
+            <div class="flex items-center justify-between px-3 pt-3.5 pb-2">
+              <h2 class="text-[17px] font-extrabold text-slate-900">Öne Çıkan İlanlar</h2>
+              <button onclick="filterHomeCat('all')" class="text-[12px] font-medium text-[#5550C4] flex items-center gap-1">Tümünü Gör <span>→</span></button>
+            </div>
+
+            <!-- 2-Column Product Cards Grid (Exact 4 cards from PDF) -->
+            <div id="s4-cards-grid" class="grid grid-cols-2 gap-2.5 px-2.5 pb-4">
+              <!-- Populated faithfully by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 5: ARAMA (Geçmiş Aramalarım + Klavye)          -->
+        <!-- =================================================== -->
+        <div id="s5" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 pt-1 pb-3 shrink-0">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <div class="w-8 h-10" data-mascot="small"></div>
+                <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+              </div>
+              <div class="flex items-center gap-3 pr-1">
+                <button onclick="goScreen('s18')" class="relative text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                  <span class="absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
+                </button>
+                <button onclick="goScreen('s4')" class="text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="bg-white rounded-full h-9 px-3.5 flex items-center gap-2">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="s5-search-input" type="text" placeholder="Search here ..." class="flex-1 text-[13px] text-slate-800 outline-none bg-transparent">
+              <button onclick="goScreen('s4')" class="text-[11px] font-semibold text-[#5550C4]">İptal</button>
+            </div>
+          </div>
+
+          <!-- Search History -->
+          <div class="flex-1 overflow-y-auto px-4 pt-4">
+            <div class="flex items-center justify-between pb-2">
+              <span class="text-[17px] font-medium text-slate-900">Geçmiş Aramalarım</span>
+              <button onclick="clearSearchHistory()" class="text-[12px] text-slate-700 font-medium">Temizle</button>
+            </div>
+            <div id="search-history-list" class="divide-y divide-slate-200 border-b border-slate-200 text-[15px] text-slate-800">
+              <div class="py-3 flex items-center justify-between">
+                <span onclick="pickSearchTerm('Kumpas')" class="cursor-pointer flex-1">Kumpas</span>
+                <button onclick="this.parentElement.remove()" class="w-5 h-5 rounded-full border border-slate-400 text-slate-500 text-[11px] flex items-center justify-center">×</button>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span onclick="pickSearchTerm('Mangal')" class="cursor-pointer flex-1">Mangal</span>
+                <button onclick="this.parentElement.remove()" class="w-5 h-5 rounded-full border border-slate-400 text-slate-500 text-[11px] flex items-center justify-center">×</button>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span onclick="pickSearchTerm('Playstation 5')" class="cursor-pointer flex-1">Playstation 5</span>
+                <button onclick="this.parentElement.remove()" class="w-5 h-5 rounded-full border border-slate-400 text-slate-500 text-[11px] flex items-center justify-center">×</button>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span onclick="pickSearchTerm('Scooter')" class="cursor-pointer flex-1">Scooter</span>
+                <button onclick="this.parentElement.remove()" class="w-5 h-5 rounded-full border border-slate-400 text-slate-500 text-[11px] flex items-center justify-center">×</button>
+              </div>
+            </div>
+            <div class="text-center py-3 border-b border-slate-200">
+              <button onclick="alert('Tüm arama geçmişiniz gösteriliyor.')" class="text-[14px] text-[#6B65D3] font-medium">Daha Fazla Göster</button>
+            </div>
+          </div>
+
+          <!-- Visual Search Buttons + Keyboard -->
+          <div class="shrink-0 bg-white">
+            <div class="grid grid-cols-2 gap-2 px-3 py-2">
+              <button onclick="alert('Galeriden görsel seçerek ürün arama')" class="bg-[#F4F3FB] py-2.5 rounded-md flex items-center justify-center gap-1.5 text-[11.5px] font-medium text-slate-800 border border-slate-200">
+                <span>🖼️</span> Görsel yükleyerek ara
+              </button>
+              <button onclick="alert('Kamera ile fotoğraf çekerek ürün arama')" class="bg-[#F4F3FB] py-2.5 rounded-md flex items-center justify-center gap-1.5 text-[11.5px] font-medium text-slate-800 border border-slate-200">
+                <span>📷</span> Fotoğraf çekerek ara
+              </button>
+            </div>
+
+            <!-- Simulated iOS Keyboard matching Page 5 -->
+            <div class="bg-[#D1D5DB] px-1 pt-2 pb-3 space-y-2 text-slate-900">
+              <div class="grid grid-cols-10 gap-1">
+                <button onclick="typeKey('Q')" class="bg-white rounded h-10 shadow text-[16px]">Q</button>
+                <button onclick="typeKey('W')" class="bg-white rounded h-10 shadow text-[16px]">W</button>
+                <button onclick="typeKey('E')" class="bg-white rounded h-10 shadow text-[16px]">E</button>
+                <button onclick="typeKey('R')" class="bg-white rounded h-10 shadow text-[16px]">R</button>
+                <button onclick="typeKey('T')" class="bg-white rounded h-10 shadow text-[16px]">T</button>
+                <button onclick="typeKey('Y')" class="bg-white rounded h-10 shadow text-[16px]">Y</button>
+                <button onclick="typeKey('U')" class="bg-white rounded h-10 shadow text-[16px]">U</button>
+                <button onclick="typeKey('I')" class="bg-white rounded h-10 shadow text-[16px]">I</button>
+                <button onclick="typeKey('O')" class="bg-white rounded h-10 shadow text-[16px]">O</button>
+                <button onclick="typeKey('P')" class="bg-white rounded h-10 shadow text-[16px]">P</button>
+              </div>
+              <div class="grid grid-cols-9 gap-1 px-4">
+                <button onclick="typeKey('A')" class="bg-white rounded h-10 shadow text-[16px]">A</button>
+                <button onclick="typeKey('S')" class="bg-white rounded h-10 shadow text-[16px]">S</button>
+                <button onclick="typeKey('D')" class="bg-white rounded h-10 shadow text-[16px]">D</button>
+                <button onclick="typeKey('F')" class="bg-white rounded h-10 shadow text-[16px]">F</button>
+                <button onclick="typeKey('G')" class="bg-white rounded h-10 shadow text-[16px]">G</button>
+                <button onclick="typeKey('H')" class="bg-white rounded h-10 shadow text-[16px]">H</button>
+                <button onclick="typeKey('J')" class="bg-white rounded h-10 shadow text-[16px]">J</button>
+                <button onclick="typeKey('K')" class="bg-white rounded h-10 shadow text-[16px]">K</button>
+                <button onclick="typeKey('L')" class="bg-white rounded h-10 shadow text-[16px]">L</button>
+              </div>
+              <div class="flex gap-1">
+                <button class="bg-[#AEB4BE] rounded h-10 w-10 shadow text-sm font-bold">⬆</button>
+                <div class="flex-1 grid grid-cols-7 gap-1">
+                  <button onclick="typeKey('Z')" class="bg-white rounded h-10 shadow text-[16px]">Z</button>
+                  <button onclick="typeKey('X')" class="bg-white rounded h-10 shadow text-[16px]">X</button>
+                  <button onclick="typeKey('C')" class="bg-white rounded h-10 shadow text-[16px]">C</button>
+                  <button onclick="typeKey('V')" class="bg-white rounded h-10 shadow text-[16px]">V</button>
+                  <button onclick="typeKey('B')" class="bg-white rounded h-10 shadow text-[16px]">B</button>
+                  <button onclick="typeKey('N')" class="bg-white rounded h-10 shadow text-[16px]">N</button>
+                  <button onclick="typeKey('M')" class="bg-white rounded h-10 shadow text-[16px]">M</button>
+                </div>
+                <button onclick="backspaceKey()" class="bg-[#AEB4BE] rounded h-10 w-10 shadow text-sm font-bold">⌫</button>
+              </div>
+              <div class="flex gap-1">
+                <button class="bg-[#AEB4BE] rounded h-10 w-11 shadow text-xs font-semibold">123</button>
+                <button class="bg-[#AEB4BE] rounded h-10 w-9 shadow text-sm">☺</button>
+                <button class="bg-white rounded h-10 w-9 shadow text-sm">🎙</button>
+                <button onclick="typeKey(' ')" class="bg-white rounded h-10 flex-1 shadow text-xs">space</button>
+                <button onclick="goScreen('s4')" class="bg-[#AEB4BE] rounded h-10 w-16 shadow text-xs font-medium">return</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 6: İHTİYAÇ İLANLARI                            -->
+        <!-- =================================================== -->
+        <div id="s6" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 pt-1 pb-3 shrink-0">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <div class="w-8 h-10" data-mascot="small"></div>
+                <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+              </div>
+              <div class="flex items-center gap-3 pr-1">
+                <button onclick="goScreen('s18')" class="relative text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                  <span class="absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
+                </button>
+                <button onclick="goScreen('s17')" class="text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div onclick="goScreen('s5')" class="bg-white rounded-full h-9 px-3.5 flex items-center gap-2 text-slate-400 cursor-pointer">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span class="text-[13px]">Search here ...</span>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto mobile-scroll pb-20">
+            <!-- Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 px-2.5 pt-2.5">
+              <button onclick="goScreen('s4')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">Kirala &amp; Satın al</button>
+              <button onclick="goScreen('s6')" class="py-1.5 rounded-full bg-[#5550C4] text-white text-[12px] font-semibold">İhtiyaç İlanları</button>
+              <button onclick="goScreen('s7')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">Ev Paylaşımı</button>
+            </div>
+
+            <!-- 6 Category Circles (Ev & Yaşam highlighted purple) -->
+            <div class="grid grid-cols-6 gap-1 px-2 pt-3 pb-2 text-center border-b border-indigo-200/70">
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#9D98EC] flex items-center justify-center text-[#161365]">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5zm4 7v2m12-2v2"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-800 mt-1 font-medium">Ev &amp; Yaşam</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Kitap</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 11h10v9a1 1 0 01-1 1H8a1 1 0 01-1-1v-9zm1-7l2 7m4-7l-1 7m3-6l-1 6"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Kırtasiye</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 18h20"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Teknoloji</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6a2 2 0 10-2-2c0 1.5 2 2 2 3l-8 5.5a1 1 0 00.5 1.8h15a1 1 0 00.5-1.8L12 7z"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Giyim</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#161365]">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Diğer</span>
+              </div>
+            </div>
+
+            <!-- Section Title -->
+            <div class="flex items-center justify-between px-3 pt-3 pb-2">
+              <h2 class="text-[17px] font-extrabold text-slate-900">Öne Çıkan İlanlar</h2>
+              <span class="text-[12px] font-medium text-[#5550C4]">Tümünü Gör →</span>
+            </div>
+
+            <!-- Request Cards -->
+            <div class="px-2.5 space-y-3">
+              <!-- Card 1 -->
+              <div onclick="openSpecificChat('kiralik', 'recep')" class="bg-gelengi-card rounded-2xl p-2.5 flex items-center gap-2.5 shadow-sm cursor-pointer">
+                <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center shrink-0">
+                  <svg class="w-12 h-12 text-[#161365]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5zm4 7v2m12-2v2"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-[14px] font-bold text-slate-900 leading-tight">Uygun fiyatlı koltuk kanepe arıyorum</div>
+                  <div class="flex items-end justify-between gap-2 mt-1.5">
+                    <p class="text-[10.5px] text-slate-800 leading-snug">Yeni taşındığım 1+0 daire için yatak olabilecek bir koltuk arıyorum</p>
+                    <div class="text-center shrink-0">
+                      <div class="text-[9.5px] text-slate-800 font-medium mb-0.5">Tahmini Bütçe</div>
+                      <div class="btn-gelengi-navy px-3.5 py-1 rounded-full text-[11px] font-bold">2000 &nbsp; ₺</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div onclick="openSpecificChat('kiralik', 'recep')" class="bg-gelengi-card rounded-2xl p-2.5 flex items-center gap-2.5 shadow-sm cursor-pointer">
+                <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center shrink-0">
+                  <svg class="w-11 h-12 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><circle cx="10" cy="12" r="0.6" fill="currentColor"/><circle cx="14" cy="12" r="0.6" fill="currentColor"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-[14px] font-bold text-slate-900 leading-tight">3 kapaklı çekmeceli dolap arıyorum</div>
+                  <div class="flex items-end justify-between gap-2 mt-1.5">
+                    <p class="text-[10.5px] text-slate-800 leading-snug">3 metre bir alanım var oraya sığabilecek bir dolap arıyorum derinliği önemsiz</p>
+                    <div class="text-center shrink-0">
+                      <div class="text-[9.5px] text-slate-800 font-medium mb-0.5">Tahmini Bütçe</div>
+                      <div class="btn-gelengi-navy px-3.5 py-1 rounded-full text-[11px] font-bold">1500 &nbsp; ₺</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 7: EV PAYLAŞIMI                                -->
+        <!-- =================================================== -->
+        <div id="s7" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 pt-1 pb-3 shrink-0">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <div class="w-8 h-10" data-mascot="small"></div>
+                <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+              </div>
+              <div class="flex items-center gap-3 pr-1">
+                <button onclick="goScreen('s18')" class="relative text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                  <span class="absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
+                </button>
+                <button onclick="goScreen('s17')" class="text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div onclick="goScreen('s5')" class="bg-white rounded-full h-9 px-3.5 flex items-center gap-2 text-slate-400 cursor-pointer">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span class="text-[13px]">Search here ...</span>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto mobile-scroll pb-20">
+            <!-- Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 px-2.5 pt-2.5">
+              <button onclick="goScreen('s4')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">Kirala &amp; Satın al</button>
+              <button onclick="goScreen('s6')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">İhtiyaç İlanları</button>
+              <button onclick="goScreen('s7')" class="py-1.5 rounded-full bg-[#5550C4] text-white text-[12px] font-semibold">Ev Paylaşımı</button>
+            </div>
+
+            <!-- 6 Category Circles -->
+            <div class="grid grid-cols-6 gap-1 px-2 pt-3 pb-2 text-center border-b border-indigo-200/70">
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#9D98EC] flex items-center justify-center text-[#161365]">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5zm4 7v2m12-2v2"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-800 mt-1 font-medium">Ev &amp; Yaşam</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Kitap</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 11h10v9a1 1 0 01-1 1H8a1 1 0 01-1-1v-9zm1-7l2 7m4-7l-1 7m3-6l-1 6"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Kırtasiye</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 18h20"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Teknoloji</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6a2 2 0 10-2-2c0 1.5 2 2 2 3l-8 5.5a1 1 0 00.5 1.8h15a1 1 0 00.5-1.8L12 7z"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Giyim</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#161365]">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+                </div>
+                <span class="text-[9.5px] text-slate-700 mt-1 font-medium">Diğer</span>
+              </div>
+            </div>
+
+            <!-- Section Title -->
+            <div class="flex items-center justify-between px-3 pt-3 pb-2">
+              <h2 class="text-[17px] font-extrabold text-slate-900">Öne Çıkan İlanlar</h2>
+              <span class="text-[12px] font-medium text-[#5550C4]">Tümünü Gör →</span>
+            </div>
+
+            <!-- Housing Cards -->
+            <div class="px-2.5 space-y-3">
+              <div class="bg-gelengi-card rounded-2xl p-3.5 shadow-sm">
+                <div class="text-[16px] font-bold text-slate-900">Talasta 3+1 yeni bina</div>
+                <div class="flex items-end justify-between gap-2 mt-1.5">
+                  <p class="text-[11px] text-slate-800 leading-snug">2 Erkek olarak 3. ev arkadaşımızı arıyoruz , odalarımız komple eşyalı olup yeni ve bakımlı bir ...</p>
+                  <button onclick="openSpecificChat('ev', 'talas3')" class="btn-gelengi-navy px-4 py-1.5 rounded-full text-[11px] font-semibold shrink-0 active:scale-95">İletişime geç</button>
+                </div>
+              </div>
+
+              <div class="bg-gelengi-card rounded-2xl p-3.5 shadow-sm">
+                <div class="text-[16px] font-bold text-slate-900">Talasta 1+1 Öğrenci evi</div>
+                <div class="flex items-end justify-between gap-2 mt-1.5">
+                  <p class="text-[11px] text-slate-800 leading-snug">Üniversitemin bitmiş olması sebebiyle evimi ve evdeki eşyalarımı devrediyorum</p>
+                  <button onclick="openSpecificChat('ev', 'talas1')" class="btn-gelengi-navy px-4 py-1.5 rounded-full text-[11px] font-semibold shrink-0 active:scale-95">İletişime geç</button>
+                </div>
+              </div>
+
+              <div class="bg-gelengi-card rounded-2xl p-3.5 shadow-sm">
+                <div class="text-[16px] font-bold text-slate-900">Melikgazi yurdunda oda değişimi</div>
+                <div class="flex items-end justify-between gap-2 mt-1.5">
+                  <p class="text-[11px] text-slate-800 leading-snug">arkadaşımla aynı bölümdeyiz beraber proje yürütüyoruz , 2. yatak</p>
+                  <button onclick="openSpecificChat('ev', 'melikgazi')" class="btn-gelengi-navy px-4 py-1.5 rounded-full text-[11px] font-semibold shrink-0 active:scale-95">İletişime geç</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 8: ÜRÜN DETAY (Mukavemet Kitabı)               -->
+        <!-- =================================================== -->
+        <div id="s8" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Header -->
+          <div class="bg-gelengi-header px-3 pt-1 pb-3 shrink-0">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <button onclick="goScreen('s4')" class="text-white text-lg font-bold pr-1">‹</button>
+                <div class="w-7 h-9" data-mascot="small"></div>
+                <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+              </div>
+              <div class="flex items-center gap-3 pr-1">
+                <button onclick="goScreen('s18')" class="relative text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                  <span class="absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
+                </button>
+                <button onclick="goScreen('s17')" class="text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div onclick="goScreen('s5')" class="bg-white rounded-full h-9 px-3.5 flex items-center gap-2 text-slate-400 cursor-pointer">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span class="text-[13px]">Search here ...</span>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto mobile-scroll pb-20">
+            <!-- Full Product Photo -->
+            <div class="relative w-full h-[335px] bg-[#E8E2C8] overflow-hidden" id="s8-photo-wrap">
+              <div id="s8-photo-art" class="w-full h-full"></div>
+              <span class="absolute bottom-3 left-3 bg-[#F3F2FA] text-slate-800 text-[11px] font-medium px-3.5 py-1.5 rounded-full shadow">
+                Az Kullanılmış
+              </span>
+            </div>
+
+            <!-- Product Info -->
+            <div class="px-3.5 pt-3 pb-3 border-b border-slate-200">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h2 id="s8-title" class="text-[20px] font-extrabold text-slate-900">Mukavemet Kitabı</h2>
+                  <div class="text-[11px] italic text-slate-500">6 ay önce güncellendi</div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <button onclick="toggleLikeDetail(this)" class="text-[#161365]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  </button>
+                  <span id="s8-like-count" class="text-[11px] font-medium text-slate-800">23</span>
+                </div>
+              </div>
+
+              <p id="s8-desc" class="text-[13px] text-slate-900 mt-2.5 leading-snug">
+                Az kullanılmış,Defosuz İ Beyaz<br>Mühendislik mukavemet kitabı
+              </p>
+
+              <div class="mt-3">
+                <span class="inline-flex items-center gap-1.5 bg-[#ECEBFA] text-slate-800 text-[11px] font-medium px-3 py-1 rounded-full">
+                  📖 Eğitim &amp; Akademik <span class="text-xs">›</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Seller Info -->
+            <div class="px-3.5 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-full overflow-hidden border border-slate-200 shrink-0" data-recep-avatar="true"></div>
+                <div>
+                  <div id="s8-seller" class="text-[15px] font-bold text-slate-900">recebindolabı</div>
+                  <div class="flex items-center gap-1 mt-0.5">
+                    <!-- Verified Rosette -->
+                    <svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5l-1.5 6.5 4.5-2 4.5 2-1.5-6.5"/></svg>
+                    <div>
+                      <div class="text-[11px] italic text-slate-600 leading-none">Onaylı Kullanıcı</div>
+                      <div class="text-[13px] leading-tight mt-0.5"><span class="text-amber-400">★★★</span><span class="text-slate-300">★★</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button onclick="toggleFollowBtn(this)" class="bg-[#ECEBFA] text-slate-900 font-semibold text-[13px] px-5 py-1.5 rounded-full active:scale-95">
+                Takip Et
+              </button>
+            </div>
+          </div>
+
+          <!-- Sticky Bottom Action Bar -->
+          <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-100 px-3 py-2.5 flex items-end justify-between gap-2 z-30">
+            <button onclick="openSpecificChat('kiralik', 'recep')" class="btn-gelengi-purple flex-1 h-9 rounded-full text-[13px] font-semibold active:scale-95">
+              Teklif Ver
+            </button>
+            <div class="flex-1 flex flex-col items-center">
+              <span class="text-[11px] font-bold text-slate-900 mb-0.5">Kirala</span>
+              <button onclick="openSpecificChat('kiralik', 'recep')" class="btn-gelengi-purple w-full h-9 rounded-full text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-95">
+                <span id="s8-rent-btn">50 &nbsp; ₺</span>
+                <span>🤝</span>
+              </button>
+            </div>
+            <div class="flex-1 flex flex-col items-center">
+              <span class="text-[11px] font-bold text-slate-900 mb-0.5">Satın al</span>
+              <button onclick="alert('1000 ₺ satın alma talebiniz @recebindolabı kullanıcısına iletildi.')" class="btn-gelengi-purple w-full h-9 rounded-full text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-95">
+                <span id="s8-buy-btn">1000 ₺</span>
+                <span>🛒</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 9: SOHBET LİSTESİ (Kiralık / Satılık / Ev)    -->
+        <!-- =================================================== -->
+        <div id="s9" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 pt-1 pb-0 shrink-0">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <div class="w-8 h-10" data-mascot="small"></div>
+                <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+              </div>
+              <div class="flex items-center gap-3 pr-1">
+                <button onclick="goScreen('s18')" class="relative text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                  <span class="absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
+                </button>
+                <button onclick="goScreen('s17')" class="text-white">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="text-center text-white text-[22px] font-medium pb-2">Sohbet</div>
+
+            <!-- Raised Tab Bar -->
+            <div class="grid grid-cols-3 bg-[#E3E1FA] rounded-t-2xl text-[12px] text-slate-900 overflow-hidden">
+              <button onclick="switchS9Tab('kiralik')" id="s9-tab-kiralik" class="py-2 bg-white rounded-t-2xl font-medium">Kiralık</button>
+              <button onclick="switchS9Tab('satilik')" id="s9-tab-satilik" class="py-2 font-medium">Satılık</button>
+              <button onclick="switchS9Tab('ev')" id="s9-tab-ev" class="py-2 font-medium">Ev Paylaşımı</button>
+            </div>
+          </div>
+
+          <!-- Chat Cards Container -->
+          <div id="s9-list" class="flex-1 overflow-y-auto p-3 space-y-3 mobile-scroll pb-20">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 10: CANLI SOHBET (@recebindolabı)              -->
+        <!-- =================================================== -->
+        <div id="s10" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 py-2 flex items-center justify-between text-white shrink-0">
+            <div class="flex items-center gap-2">
+              <button onclick="goScreen('s9')" class="text-2xl font-bold pr-1 leading-none">‹</button>
+              <div class="relative w-12 h-12 rounded-full overflow-hidden border border-white/40 shrink-0" data-recep-avatar="true">
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[#5550C4]"></span>
+              </div>
+              <div>
+                <div id="s10-username" class="text-[15px] font-medium">@recebindolabı</div>
+                <div class="flex items-center gap-1 text-[11px] mt-0.5">
+                  <span class="text-amber-400 text-[13px]">★★★</span><span class="text-slate-300 text-[13px]">★★</span>
+                  <span class="font-medium">2.1 (53)</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col items-center pr-1">
+              <span class="text-xl leading-none">🤝</span>
+              <span class="text-[11px] font-medium">132</span>
+            </div>
+          </div>
+
+          <!-- Product Strip -->
+          <div class="px-3 py-2 bg-white border-b border-slate-200 flex items-center gap-2.5 shrink-0">
+            <div id="s10-thumb" class="w-11 h-12 rounded overflow-hidden shrink-0 border border-slate-200"></div>
+            <div>
+              <div id="s10-cat" class="text-[10px] text-slate-600">Kiralık</div>
+              <div id="s10-item" class="text-[15px] font-bold text-slate-900 leading-tight">Mukavemet kitabı</div>
+              <div id="s10-list-price" class="text-[11px] text-slate-700">Liste Fiyatı: <b class="text-[13px]">50₺</b> /Günlük</div>
+            </div>
+          </div>
+
+          <!-- Offer Action Strip -->
+          <div class="px-3 py-2 bg-white border-b border-slate-100 shadow-sm flex items-center justify-between gap-2 shrink-0">
+            <div>
+              <div class="text-[10px] font-bold text-[#161365]">Verilen Teklif</div>
+              <div id="s10-offer-price" class="text-[18px] font-extrabold text-slate-900 leading-none">40₺ <span class="text-[10px] font-normal">/ günlük</span></div>
+            </div>
+            <button onclick="openOfferPrompt()" class="px-3.5 py-1.5 rounded-full border border-[#5550C4] text-slate-900 text-[12px] font-medium active:scale-95">
+              Yeni Teklif Ver
+            </button>
+            <button onclick="confirmOfferInChat()" id="s10-approve-btn" class="btn-gelengi-navy px-5 py-1.5 rounded-full text-[13px] font-semibold active:scale-95">
+              Onayla
+            </button>
+          </div>
+
+          <!-- Messages Stream -->
+          <div id="s10-messages" class="flex-1 overflow-y-auto px-3 py-4 space-y-3 mobile-scroll">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Quick Reply Chips & Input -->
+          <div class="px-3 pb-3 pt-1 bg-white shrink-0 space-y-2">
+            <div class="flex gap-2 overflow-x-auto mobile-scroll">
+              <button onclick="sendQuickMsg('Merhaba')" class="bg-[#E3E1FA] text-slate-800 text-[12px] px-4 py-1.5 rounded-full whitespace-nowrap">Merhaba</button>
+              <button onclick="sendQuickMsg('Hala satışta mı?')" class="bg-[#E3E1FA] text-slate-800 text-[12px] px-4 py-1.5 rounded-full whitespace-nowrap">Hala satışta mı?</button>
+              <button onclick="sendQuickMsg('Nerede buluşabiliriz?')" class="bg-[#E3E1FA] text-slate-800 text-[12px] px-4 py-1.5 rounded-full whitespace-nowrap">Nerede buluşabiliriz?</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="s10-input" onkeydown="if(event.key==='Enter') sendS10Msg()" type="text" placeholder="" class="flex-1 h-10 rounded-full bg-[#DFDDF8] px-4 text-[13px] text-slate-900 outline-none">
+              <button onclick="sendS10Msg()" class="text-[#161365] p-1 active:scale-90">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 11: İLAN VER - FOTOĞRAF SEÇ (DARK THEME)       -->
+        <!-- =================================================== -->
+        <div id="s11" class="screen-node absolute inset-0 bg-black text-white flex flex-col overflow-hidden hidden">
+          <div class="px-4 py-2 flex items-center justify-between shrink-0">
+            <button onclick="goScreen('s4')" class="text-xl font-bold">←</button>
+            <button onclick="alert('En fazla 20 fotoğraf yükleyebilirsiniz.')" class="w-6 h-6 rounded-full border border-white text-xs flex items-center justify-center">i</button>
+          </div>
+
+          <!-- Large Main Monster Laptop Photo -->
+          <div class="w-full h-[270px] bg-neutral-900 overflow-hidden shrink-0" data-monster-closed="true"></div>
+
+          <!-- 4 Tile Row -->
+          <div class="grid grid-cols-4 gap-0.5 pt-2 bg-black shrink-0">
+            <button onclick="alert('Kamera açıldı (simülasyon)')" class="h-24 bg-[#1c1c1e] flex flex-col items-center justify-center text-[11px] text-center p-1">
+              <span class="text-2xl mb-1">📷</span>Fotoğraf<br>Çek
+            </button>
+            <button onclick="alert('Galeri açıldı (simülasyon)')" class="h-24 bg-[#1c1c1e] flex flex-col items-center justify-center text-[11px] text-center p-1">
+              <span class="text-2xl mb-1">🖼️</span>Galeriden<br>Seç
+            </button>
+            <div class="h-24 relative overflow-hidden" data-monster-closed="true">
+              <span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#6B65D3] text-[10px] font-bold flex items-center justify-center">1</span>
+            </div>
+            <div class="h-24 overflow-hidden" data-monster-open="true"></div>
+          </div>
+
+          <!-- Info Strip -->
+          <div class="bg-[#2c2c2e] px-3 py-2 flex items-center justify-between mt-3 shrink-0">
+            <span class="text-[10.5px] text-white/90 leading-tight max-w-[200px]">Yüklemek istediğin ürünün fotoğraflarını galeriden seçebilirsin</span>
+            <button onclick="alert('Ek fotoğraf slotu açıldı')" class="text-[#7872E5] text-[13px] font-bold">Daha Fazla Ekle</button>
+          </div>
+
+          <!-- Bottom Thumbnail Strip -->
+          <div class="px-2 py-3 flex gap-2 overflow-x-auto mobile-scroll shrink-0">
+            <div class="w-16 h-20 border border-white rounded flex flex-col overflow-hidden shrink-0">
+              <div class="flex-1 overflow-hidden" data-monster-closed="true"></div>
+              <div class="bg-white text-black text-[9px] font-medium text-center py-0.5">Kapak</div>
+            </div>
+            <div class="w-16 h-20 border border-white/60 rounded flex items-center justify-center text-white/70 text-xl shrink-0">📷</div>
+            <div class="w-16 h-20 border border-white/60 rounded flex items-center justify-center text-white/70 text-xl shrink-0">📷</div>
+            <div class="w-16 h-20 border border-white/60 rounded flex items-center justify-center text-white/70 text-xl shrink-0">📷</div>
+            <div class="w-16 h-20 border border-white/60 rounded flex items-center justify-center text-white/70 text-xl shrink-0">📷</div>
+          </div>
+
+          <div class="text-center text-[10px] text-white/80 flex items-center justify-center gap-1.5 mt-1">
+            <span>👆</span> Fotoğrafların yerini değiştirmek için sürükle ve bırak
+          </div>
+
+          <div class="px-4 mt-auto pb-5">
+            <button onclick="goScreen('s12')" class="w-full h-12 rounded-full bg-[#736DDD] text-white text-[18px] font-bold active:scale-95 transition">
+              Devam Et
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 12: ÜRÜN BİLGİLERİ                             -->
+        <!-- =================================================== -->
+        <div id="s12" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Top Bar -->
+          <div class="px-3 py-2 flex items-center gap-3 border-b border-slate-100 shrink-0">
+            <button onclick="goScreen('s11')" class="text-2xl font-bold leading-none">‹</button>
+            <span class="text-[17px] font-medium text-slate-900">Ürün &nbsp;Bilgileri</span>
+          </div>
+
+          <div class="flex-1 overflow-y-auto mobile-scroll pb-20 text-slate-900">
+            <!-- Photo Header -->
+            <div class="bg-gelengi-strip px-3 py-2 flex items-center justify-between">
+              <span class="text-[13px] font-bold">Fotoğraf &amp; Video &nbsp; <span class="font-normal">1/20</span></span>
+              <button onclick="goScreen('s11')" class="text-[12px] text-[#5550C4] font-medium">Düzenle</button>
+            </div>
+            <div class="grid grid-cols-4 gap-0.5 pt-1 bg-white">
+              <div class="h-20 bg-[#1c1c1e] text-white flex flex-col items-center justify-center text-[10px] text-center"><span class="text-xl">📷</span>Fotoğraf<br>Çek</div>
+              <div class="h-20 bg-[#1c1c1e] text-white flex flex-col items-center justify-center text-[10px] text-center"><span class="text-xl">🖼️</span>Galeriden<br>Seç</div>
+              <div class="h-20 overflow-hidden" data-monster-closed="true"></div>
+              <div class="h-20 overflow-hidden" data-monster-open="true"></div>
+            </div>
+            <div class="text-center text-[10px] text-slate-600 py-1">Lütfen en az 2 fotoğraf ekleyin</div>
+
+            <!-- Ürün Başlığı -->
+            <div class="bg-gelengi-strip px-3 py-1.5 text-[13px] font-bold">Ürün Başlığı</div>
+            <div class="px-4 py-3">
+              <input id="s12-title" type="text" placeholder="Ürün başlığını ayrıntılı şekilde girin. Örnek: Monster 17 inch laptop" class="w-full text-center text-[11px] text-slate-700 placeholder-slate-500 outline-none">
+            </div>
+
+            <!-- Açıklama -->
+            <div class="bg-gelengi-strip px-3 py-1.5 text-[13px] font-bold">Açıklama</div>
+            <div class="px-4 py-3">
+              <textarea id="s12-desc" rows="2" placeholder="Ürün detaylarını birkaç cümle ile anlatın.&#10;Örnek: 1 yıl kullanılmış garantisi hala mevcut 32gb ram 1 tb ssd" class="w-full text-center text-[11px] text-slate-700 placeholder-slate-500 outline-none resize-none"></textarea>
+            </div>
+
+            <!-- Kullanım Durumu -->
+            <div class="bg-gelengi-strip px-3 py-1.5 text-[13px] font-bold">Kullanım Durumu</div>
+            <div class="px-5 py-3 space-y-2.5 text-[12px]">
+              <div class="flex items-center justify-between">
+                <label class="flex items-center gap-2"><input type="radio" name="s12-cond" checked class="accent-[#5550C4] w-4 h-4"> Az kullanılmış</label>
+                <label class="flex items-center gap-2"><input type="radio" name="s12-cond" class="accent-[#5550C4] w-4 h-4"> Yeni</label>
+                <label class="flex items-center gap-2"><input type="radio" name="s12-cond" class="accent-[#5550C4] w-4 h-4"> Yeni &amp; Etiketli</label>
+              </div>
+              <div class="text-[13px] font-medium pt-1">Ürünün defosu var mı?</div>
+              <div class="flex items-center gap-16">
+                <label class="flex items-center gap-2"><input type="radio" name="s12-defect" checked class="accent-[#5550C4] w-4 h-4"> Var</label>
+                <label class="flex items-center gap-2"><input type="radio" name="s12-defect" class="accent-[#5550C4] w-4 h-4"> Yok</label>
+              </div>
+            </div>
+
+            <!-- Detaylar -->
+            <div class="bg-gelengi-strip px-3 py-1.5 text-[13px] font-bold">Detaylar</div>
+            <div class="px-5 py-3 space-y-2.5 text-[12px]">
+              <div class="text-[13px] font-medium">İlan türü nedir?</div>
+              <div class="flex items-center justify-between pr-4">
+                <label class="flex items-center gap-2"><input type="radio" name="s12-type" checked class="accent-[#5550C4] w-4 h-4"> Kiralık</label>
+                <label class="flex items-center gap-2"><input type="radio" name="s12-type" class="accent-[#5550C4] w-4 h-4"> Satılık</label>
+                <label class="flex items-center gap-2"><input type="radio" name="s12-type" class="accent-[#5550C4] w-4 h-4"> İhtiyaç</label>
+              </div>
+            </div>
+
+            <div class="divide-y divide-slate-200 border-t border-b border-slate-200 text-[14px]">
+              <div onclick="alert('Kategori: Teknoloji > Laptop')" class="px-4 py-2.5 flex items-center justify-between cursor-pointer">
+                <span>Kategori</span><span class="text-[#5550C4] text-lg">›</span>
+              </div>
+              <div onclick="alert('Marka: Monster')" class="px-4 py-2.5 flex items-center justify-between cursor-pointer">
+                <span>Marka</span><span class="text-[#5550C4] text-lg">›</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Bottom Dual Buttons -->
+          <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-100 px-3 py-2.5 flex gap-3 z-30">
+            <button onclick="alert('İlan taslaklara kaydedildi.')" class="flex-1 h-10 rounded-full border border-[#736DDD] text-[#736DDD] text-[13px] font-medium active:scale-95">
+              Taslaklara Kaydet
+            </button>
+            <button onclick="goScreen('s13')" class="flex-1 h-10 rounded-full bg-[#736DDD] text-white text-[13px] font-semibold active:scale-95">
+              Onaya Gönder
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 13: KİRALAMA GÜVENLİĞİ (Video Uyarısı)         -->
+        <!-- =================================================== -->
+        <div id="s13" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <div class="px-3 py-2 flex items-center gap-3 shrink-0">
+            <button onclick="goScreen('s12')" class="text-2xl font-bold leading-none">‹</button>
+            <span class="text-[18px] font-medium text-slate-900">Kiralama Güvenliği</span>
+          </div>
+
+          <div class="bg-gelengi-strip py-2 px-3 text-center text-[11px] font-bold text-slate-900">
+            Ürünü kullanıcıya vermeden önce çalıştığına dair video çekin
+          </div>
+
+          <div class="bg-gelengi-strip mt-2 px-3 py-2 flex items-center justify-between">
+            <span class="text-[13px] font-bold">Fotoğraf &amp; Video &nbsp; <span class="font-normal">1/20</span></span>
+            <span class="text-[12px] text-[#5550C4] font-medium">Düzenle</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-0.5 pt-1 px-0.5">
+            <div class="h-24 bg-[#1c1c1e] text-white flex flex-col items-center justify-center text-[11px] text-center"><span class="text-xl mb-1">📷</span>Fotoğraf &amp;<br>Video<br>Çek</div>
+            <div class="h-24 overflow-hidden" data-monster-closed="true"></div>
+            <div class="h-24 overflow-hidden" data-monster-open="true"></div>
+          </div>
+          <div class="text-center text-[10px] text-slate-600 py-1">Lütfen en az 2 fotoğraf ekleyin</div>
+
+          <div class="bg-gelengi-strip px-3 py-2 flex items-center justify-between gap-3">
+            <span class="text-[13px] font-bold shrink-0">Onay bekleniyor</span>
+            <span class="text-[10.5px] text-slate-700 text-center leading-tight">Kullanıcı onayladıktan sonra kiralama işlemi başlayacak</span>
+          </div>
+
+          <div class="flex-1 flex items-center justify-center px-8 text-center">
+            <p class="text-[11px] text-slate-700">Kullanıcı onayladıktan sonra kiralama işlemi başlayacak</p>
+          </div>
+
+          <div class="p-4 flex justify-end">
+            <button onclick="goScreen('s14')" class="bg-[#736DDD] text-white px-10 py-2.5 rounded-full text-[13px] font-semibold active:scale-95">
+              Onaya Gönder
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 14: KİRALAMA GÜVENLİĞİ (Onay Bekleniyor)       -->
+        <!-- =================================================== -->
+        <div id="s14" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <div class="px-3 py-2 flex items-center gap-3 shrink-0">
+            <button onclick="goScreen('s13')" class="text-2xl font-bold leading-none">‹</button>
+            <span class="text-[18px] font-medium text-slate-900">Kiralama Güvenliği</span>
+          </div>
+
+          <div class="bg-gelengi-strip px-3 py-2 flex items-center justify-between">
+            <span class="text-[13px] font-bold">Fotoğraf &amp; Video &nbsp; <span class="font-normal">1/20</span></span>
+            <span class="text-[12px] text-[#5550C4] font-medium">Düzenle</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-0.5 pt-1 px-0.5">
+            <div class="h-24 bg-[#1c1c1e] text-white flex flex-col items-center justify-center text-[11px] text-center"><span class="text-xl mb-1">📷</span>Fotoğraf &amp;<br>Video<br>Çek</div>
+            <div class="h-24 overflow-hidden" data-monster-closed="true"></div>
+            <div class="h-24 overflow-hidden" data-monster-open="true"></div>
+          </div>
+          <div class="text-center text-[10px] text-slate-600 py-1">Lütfen en az 2 fotoğraf ekleyin</div>
+
+          <div class="bg-gelengi-strip px-3 py-2 flex items-center justify-between gap-3">
+            <span class="text-[13px] font-bold shrink-0">Onay bekleniyor</span>
+            <span class="text-[10.5px] text-slate-700 text-center leading-tight">Kullanıcı onayladıktan sonra kiralama işlemi başlayacak</span>
+          </div>
+
+          <div class="flex-1"></div>
+
+          <div class="p-4 flex justify-end">
+            <button onclick="goScreen('s15')" class="bg-[#736DDD] text-white px-10 py-2.5 rounded-full text-[13px] font-semibold active:scale-95">
+              Onaya Gönder
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 15: KİRALAMA GÜVENLİĞİ (ONAYLANDI / Teslim et) -->
+        <!-- =================================================== -->
+        <div id="s15" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <div class="px-3 py-2 flex items-center gap-3 shrink-0">
+            <button onclick="goScreen('s14')" class="text-2xl font-bold leading-none">‹</button>
+            <span class="text-[18px] font-medium text-slate-900">Kiralama Güvenliği</span>
+          </div>
+
+          <div class="bg-gelengi-strip px-3 py-2">
+            <span class="text-[13px] font-bold">Fotoğraf &amp; Video &nbsp; <span class="font-normal">2</span></span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 p-2">
+            <div class="h-24 overflow-hidden" data-monster-closed="true"></div>
+            <div class="h-24 overflow-hidden" data-monster-open="true"></div>
+            <div></div>
+          </div>
+
+          <div class="bg-gelengi-strip px-3 py-2 text-[12px] font-medium text-slate-900">
+            Ürün sahibi ürünleriri size bu şekilde teslim etti
+          </div>
+
+          <div class="px-4 py-4 flex justify-end">
+            <span class="bg-[#736DDD] text-white px-7 py-2 rounded-full text-[14px] font-semibold">ONAYLANDI</span>
+          </div>
+
+          <div class="bg-gelengi-strip px-3 py-2 text-[12px] font-medium text-slate-900">
+            Ürünü teslim etmeden önce fotoğraf ve video yükleyin
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 p-2">
+            <div class="h-24 bg-[#1c1c1e] text-white flex flex-col items-center justify-center text-[11px] text-center"><span class="text-xl mb-1">📷</span>Fotoğraf &amp;<br>Video<br>Çek</div>
+            <div class="h-24 overflow-hidden" data-monster-closed="true"></div>
+            <div class="h-24 overflow-hidden" data-monster-open="true"></div>
+          </div>
+
+          <div class="px-4 pt-4 flex justify-end">
+            <button onclick="alert('Teslim fotoğraf ve videosu gönderildi!')" class="bg-[#736DDD] text-white px-8 py-2 rounded-full text-[14px] font-semibold active:scale-95">Teslim et</button>
+          </div>
+
+          <div class="text-center text-[13px] text-slate-600 mt-4">Onay bekleniyor ...</div>
+
+          <div class="mt-auto p-4 flex justify-end">
+            <button onclick="goScreen('s4')" class="bg-[#736DDD] text-white px-10 py-2.5 rounded-full text-[13px] font-semibold active:scale-95">
+              Onaya Gönder
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 16: PROFİL MENÜSÜ (@alpersoydan)               -->
+        <!-- =================================================== -->
+        <div id="s16" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 py-1.5 flex items-center gap-1.5 shrink-0">
+            <div class="w-8 h-10" data-mascot="small"></div>
+            <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+          </div>
+
+          <div class="flex-1 overflow-y-auto mobile-scroll pb-20">
+            <!-- Profile User Info -->
+            <div class="px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-20 h-20 rounded-full bg-slate-200 border-[3px] border-[#354E45] flex items-center justify-center overflow-hidden">
+                  <svg class="w-16 h-16 text-slate-500 mt-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.5-1.8 4.5-4.5S14.7 3 12 3 7.5 4.8 7.5 7.5 9.3 12 12 12zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>
+                </div>
+                <div>
+                  <div class="text-[16px] font-medium text-slate-900">@alpersoydan</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="text-[16px]"><span class="text-amber-400">★★</span><span class="text-slate-300">★★★</span></span>
+                    <span class="text-[11px] font-medium text-slate-800">2.1 (53)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center text-[#161365]">
+                <span class="text-2xl">🤝</span>
+                <span class="text-[11px] font-bold">114</span>
+              </div>
+            </div>
+
+            <!-- Menu Rows -->
+            <div class="divide-y divide-indigo-100 text-[15px] text-slate-900">
+              <div onclick="goScreen('s17')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🛒</span>Aldıklarım</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="alert('Favorileriniz (2 ürün)')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">♡</span>Favorilerim</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="goScreen('s6')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">📢</span>İhtiyaç İlanlarım</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="goScreen('s9')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">％</span>Tekliflerim</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="alert('Alper Soydan • 1031640564@erciyes.edu.tr')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🪪</span>Kişisel Bilgilerim</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="alert('Uygulama Ayarları')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">⚙️</span>Ayarlar</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="alert('Erciyes Üniversitesi @erciyes.edu.tr Doğrulanmış Hesap')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🛡️</span>Güvenlik</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="alert('Müşteri Hizmetleri ve Kampüs Destek Hattı')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🎧</span>Müşteri Hizmetleri</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+              <div onclick="alert('Geri bildiriminiz için teşekkürler!')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🔄</span>Geri Bildirim Ver</div>
+                <span class="text-[#5550C4] text-xl">›</span>
+              </div>
+            </div>
+
+            <div class="py-4 text-center">
+              <button onclick="goScreen('s3')" class="text-[15px] text-slate-900 inline-flex items-center gap-2 font-medium">
+                <span class="text-[#5550C4]">↪</span> Çıkış Yap
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 17 & 19: İLANLARIM (Geçmiş / Arşiv)            -->
+        <!-- =================================================== -->
+        <div id="s17" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 py-1.5 flex items-center gap-1.5 shrink-0">
+            <div class="w-8 h-10" data-mascot="small"></div>
+            <span class="font-gelengi text-[19px] text-white tracking-wide">GELENGIDEN</span>
+          </div>
+
+          <div class="flex-1 overflow-y-auto mobile-scroll pb-20">
+            <!-- Profile Info -->
+            <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-20 h-20 rounded-full bg-slate-200 border-[3px] border-[#354E45] flex items-center justify-center overflow-hidden">
+                  <svg class="w-16 h-16 text-slate-500 mt-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.5-1.8 4.5-4.5S14.7 3 12 3 7.5 4.8 7.5 7.5 9.3 12 12 12zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>
+                </div>
+                <div>
+                  <div class="text-[16px] font-medium text-slate-900">@alpersoydan</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="text-[16px]"><span class="text-amber-400">★★</span><span class="text-slate-300">★★★</span></span>
+                    <span class="text-[11px] font-medium text-slate-800">2.1 (53)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col items-center text-[#161365]">
+                <span class="text-2xl">🤝</span>
+                <span class="text-[11px] font-bold">114</span>
+              </div>
+            </div>
+
+            <!-- 4 Stats -->
+            <div class="grid grid-cols-4 text-center py-3">
+              <div><div class="text-[14px] font-bold">3</div><div class="text-[11px] text-slate-600 mt-0.5">Satış</div></div>
+              <div><div class="text-[14px] font-bold">12</div><div class="text-[11px] text-slate-600 mt-0.5">Kiralama</div></div>
+              <div><div class="text-[14px] font-bold">25</div><div class="text-[11px] text-slate-600 mt-0.5">Takipçi</div></div>
+              <div><div class="text-[14px] font-bold">30</div><div class="text-[11px] text-slate-600 mt-0.5">Takip</div></div>
+            </div>
+
+            <!-- Tabs Bar -->
+            <div class="grid grid-cols-3 bg-[#DBD9F8] rounded-t-2xl text-[13px] text-slate-900 mx-1">
+              <button onclick="switchS17Tab('urunlerim')" id="s17-tab-urunlerim" class="py-2 bg-white rounded-t-2xl font-medium">Ürünlerim</button>
+              <button onclick="switchS17Tab('gecmis')" id="s17-tab-gecmis" class="py-2 font-medium">Geçmiş</button>
+              <button onclick="switchS17Tab('aldiklarim')" id="s17-tab-aldiklarim" class="py-2 font-medium">Aldıklarım</button>
+            </div>
+
+            <!-- Listing Card -->
+            <div id="s17-content" class="p-3 space-y-3">
+              <div class="bg-gelengi-card rounded-2xl p-2.5 flex items-center gap-3 shadow-sm">
+                <div class="w-20 h-16 rounded-xl overflow-hidden shrink-0" data-monster-closed="true"></div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-[15px] font-medium text-slate-900">Monster oyuncu bilgisayarı</div>
+                  <div class="flex items-center justify-between mt-3">
+                    <div class="btn-gelengi-navy px-4 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5">
+                      <span>50 ₺</span><span>🤝</span>
+                    </div>
+                    <button onclick="goScreen('s12')" class="btn-gelengi-navy px-5 py-1 rounded-full text-[11px] font-semibold active:scale-95">
+                      Düzenle
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================== -->
+        <!-- PAGE 18: BİLDİRİMLER                                -->
+        <!-- =================================================== -->
+        <div id="s18" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+          <!-- Purple Header -->
+          <div class="bg-gelengi-header px-3 pt-2 pb-0 text-white shrink-0">
+            <div class="flex items-center gap-3 pb-3">
+              <button onclick="goScreen('s4')" class="text-2xl font-bold leading-none">‹</button>
+              <span class="text-[19px] font-medium">Bildirimler</span>
+            </div>
+            <!-- Tabs -->
+            <div class="grid grid-cols-3 bg-[#DBD9F8] rounded-t-2xl text-[12.5px] text-slate-900">
+              <button onclick="switchS18Tab('tum')" id="s18-tab-tum" class="py-2 bg-white rounded-t-2xl font-medium">Tüm Bildirimler</button>
+              <button onclick="switchS18Tab('teklif')" id="s18-tab-teklif" class="py-2 font-medium">Teklifler</button>
+              <button onclick="switchS18Tab('yorum')" id="s18-tab-yorum" class="py-2 font-medium">Yorumlar</button>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto pt-3 space-y-4 mobile-scroll">
+            <div>
+              <div class="px-4 pb-1.5 text-[14px] font-medium text-slate-900">Bugün</div>
+              <div onclick="goScreen('s10')" class="bg-[#EFEFFD] px-4 py-3 flex items-center gap-3 cursor-pointer">
+                <div class="w-11 h-11 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zm4.5 3.5a5 5 0 010 7"/></svg>
+                </div>
+                <div class="text-[13.5px] text-slate-900 leading-snug">
+                  <b>@Ali2008</b> kullanıcısına sunduğun fiyat teklifin onaylandı.
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="px-4 pb-1.5 text-[14px] font-medium text-slate-900">Dün</div>
+              <div class="space-y-2.5">
+                <div onclick="goScreen('s10')" class="bg-[#EFEFFD] px-4 py-3 flex items-center gap-3 cursor-pointer">
+                  <div class="w-11 h-11 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zm4.5 3.5a5 5 0 010 7"/></svg>
+                  </div>
+                  <div class="text-[13.5px] text-slate-900 leading-snug">
+                    <b>@memati55</b> kullanıcısı yeni yorum gönderdi
+                  </div>
+                </div>
+                <div onclick="goScreen('s10')" class="bg-[#EFEFFD] px-4 py-3 flex items-center gap-3 cursor-pointer">
+                  <div class="w-11 h-11 rounded-full border-2 border-red-500 flex items-center justify-center text-red-500 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zm4.5 3.5a5 5 0 010 7"/></svg>
+                  </div>
+                  <div class="text-[13.5px] text-slate-900 leading-snug">
+                    <b>@memati55</b> kullanıcısı yeni teklif gönderdi.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- EXACT PURPLE BOTTOM NAVIGATION BAR (Pages 4,6,7,9,16,17,19) -->
+      <!-- ===================================================== -->
+      <nav id="app-bottom-nav" class="absolute bottom-0 left-0 right-0 h-[62px] bg-[#5550C4] rounded-t-[26px] px-2 flex items-center justify-between text-white z-40">
+        <button onclick="goScreen('s4')" class="flex-1 flex flex-col items-center justify-center pt-1">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+          <span class="text-[10px] mt-0.5 font-medium">Anasayfa</span>
+        </button>
+
+        <button onclick="goScreen('s9')" class="flex-1 flex flex-col items-center justify-center pt-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="6" y="6" width="15" height="11" rx="1.5" fill="white" stroke="none"/>
+            <path d="M6 7l7.5 5L21 7" stroke="#5550C4" stroke-width="1.6"/>
+            <path d="M2 10h3M1 13h4M3 16h2" stroke="white" stroke-linecap="round"/>
+          </svg>
+          <span class="text-[10px] mt-0.5 font-medium">Mesajlar</span>
+        </button>
+
+        <!-- Center Protruding "+" Circle -->
+        <div class="flex flex-col items-center justify-end relative -top-3.5 px-2">
+          <button onclick="goScreen('s11')" class="w-[54px] h-[54px] rounded-full bg-white border-[4px] border-[#5550C4] flex items-center justify-center shadow-md active:scale-95 transition">
+            <svg class="w-8 h-8 text-[#5550C4]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <span class="text-[10px] font-medium text-white -mt-0.5">İlan Ver</span>
+        </div>
+
+        <button onclick="goScreen('s17')" class="flex-1 flex flex-col items-center justify-center pt-1">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+          <span class="text-[10px] mt-0.5 font-medium">İlanlarım</span>
+        </button>
+
+        <button onclick="goScreen('s16')" class="flex-1 flex flex-col items-center justify-center pt-1">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4a3 3 0 110 6 3 3 0 010-6zm0 14c-2.67 0-5.05-1.15-6.71-2.98C6.02 15.22 9.42 14 12 14s5.98 1.22 6.71 3.02C17.05 18.85 14.67 20 12 20z"/></svg>
+          <span class="text-[10px] mt-0.5 font-medium">Profil</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: EXACT SVG ASSETS + SCREEN CONTROLLER          -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Exact Gelengi Mascot SVG (standing brown squirrel with graduation cap & spots)
+    const gelengiSVG = `
+      <svg viewBox="0 0 200 280" class="w-full h-full">
+        <!-- Tail -->
+        <path d="M74 228 Q50 236 42 246 Q42 252 62 249 L85 245 Z" fill="#8A5739"/>
+        <!-- Body -->
+        <path d="M88 86 C68 118 68 188 78 242 L130 242 C136 205 135 152 126 118 C124 102 124 90 118 82 Z" fill="#8E5B3E"/>
+        <!-- Light Belly -->
+        <path d="M114 126 C125 146 130 185 128 232 L114 232 C115 190 110 155 106 132 Z" fill="#DFBDA4"/>
+        <!-- Spots on Back -->
+        <ellipse cx="77" cy="166" rx="2.5" ry="4.5" fill="#B1876C" transform="rotate(-8 77 166)"/>
+        <ellipse cx="83" cy="178" rx="2.8" ry="5" fill="#B1876C"/>
+        <ellipse cx="76" cy="191" rx="2.5" ry="4.5" fill="#B1876C"/>
+        <ellipse cx="86" cy="196" rx="3" ry="5" fill="#B1876C"/>
+        <ellipse cx="80" cy="208" rx="2.8" ry="4.5" fill="#B1876C"/>
+        <ellipse cx="90" cy="216" rx="2.6" ry="4" fill="#B1876C"/>
+        <!-- Head -->
+        <path d="M86 68 C88 46 124 44 134 62 C142 74 146 82 140 90 C134 98 118 102 98 96 Z" fill="#8E5B3E"/>
+        <!-- Muzzle / Cheek -->
+        <path d="M100 84 C112 76 134 78 139 87 C137 98 118 102 103 95 Z" fill="#BC967B"/>
+        <!-- Nose & Eye -->
+        <circle cx="137" cy="79" r="2.5" fill="#593524"/>
+        <ellipse cx="122" cy="68" rx="5.5" ry="4.2" fill="#141414" transform="rotate(-15 122 68)"/>
+        <circle cx="123.5" cy="67" r="1.2" fill="#ffffff"/>
+        <!-- Folded Paws -->
+        <path d="M104 106 C116 106 128 100 137 91 C141 93 139 102 128 110 C118 116 106 116 102 110 Z" fill="#8A5739"/>
+        <!-- Feet -->
+        <ellipse cx="124" cy="240" rx="18" ry="4.5" fill="#804E33"/>
+        <ellipse cx="122" cy="246" rx="19" ry="4.5" fill="#8A5739"/>
+        <!-- Graduation Cap -->
+        <polygon points="104,24 148,32 108,48 64,38" fill="#151515"/>
+        <path d="M82 40 L84 54 C96 60 116 58 124 51 L126 39 Z" fill="#222222"/>
+        <!-- Yellow Tassel -->
+        <path d="M104 34 L73 46 L72 64" fill="none" stroke="#FFD000" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="69,62 75,62 77,73 67,73" fill="#FFD000"/>
+      </svg>
+    `;
+
+    // 2. Realistic Product Thumbnails SVG
+    const mukavemetImgSVG = `
+      <svg viewBox="0 0 200 220" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="105" fill="#EAE2C8"/>
+        <rect y="105" width="200" height="115" fill="#2A589C"/>
+        <!-- Building diagonal -->
+        <polygon points="0,220 95,125 140,145 75,220" fill="#9299A5"/>
+        <polygon points="95,125 140,145 92,220 55,220" fill="#5D6B7D"/>
+        <line x1="95" y1="125" x2="55" y2="220" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="115" y1="135" x2="72" y2="220" stroke="#94A3B8" stroke-width="1"/>
+        <!-- Title Text -->
+        <text x="100" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#5B1B24" font-family="sans-serif">CİSİMLERİN</text>
+        <text x="100" y="43" text-anchor="middle" font-size="18" font-weight="900" fill="#5B1B24" font-family="sans-serif">MUKAVEMETİ</text>
+        <text x="100" y="60" text-anchor="middle" font-size="9" font-style="italic" fill="#334155">6. Basımdan Çeviri</text>
+        <text x="100" y="79" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e293b">Ferdinand P. Beer &amp; E. Russell Johnston, Jr.</text>
+        <text x="100" y="90" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e293b">John T. Dewolf &amp; David F. Mazurek</text>
+        <!-- Red Starburst Seal -->
+        <polygon points="154,126 160,134 170,130 171,140 181,141 177,150 185,157 177,163 180,173 170,174 167,183 158,179 152,186 146,178 136,181 135,171 126,168 131,159 124,151 133,145 131,135 141,136 145,127" fill="#D93829"/>
+        <text x="155" y="154" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff">EKONOMİK</text>
+        <text x="155" y="164" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff">BASKI</text>
+        <text x="160" y="200" text-anchor="middle" font-size="6.5" fill="#fff">Çevirenler: Ayşe &amp; Özgün Soyuçok</text>
+      </svg>
+    `;
+
+    const scannerImgSVG = `
+      <svg viewBox="0 0 200 200" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="200" fill="#1D4E9E"/>
+        <!-- Beige Box -->
+        <rect x="8" y="34" width="112" height="144" rx="4" fill="#D6C69F"/>
+        <rect x="26" y="42" width="76" height="16" fill="#222" opacity="0.1"/>
+        <text x="64" y="68" text-anchor="middle" font-size="7.5" font-weight="700" fill="#333">CR-Scan Ferret 3D Scanner</text>
+        <line x1="64" y1="88" x2="64" y2="145" stroke="#333" stroke-width="3"/>
+        <rect x="44" y="84" width="40" height="10" rx="2" fill="#333"/>
+        <line x1="64" y1="145" x2="48" y2="162" stroke="#333" stroke-width="2.5"/>
+        <line x1="64" y1="145" x2="80" y2="162" stroke="#333" stroke-width="2.5"/>
+        <!-- Real 3D Scanner on Tripod -->
+        <rect x="92" y="14" width="102" height="26" rx="8" fill="#1E2025"/>
+        <circle cx="110" cy="27" r="6" fill="#0B0C0E" stroke="#3B4252" stroke-width="1.5"/>
+        <circle cx="144" cy="27" r="7" fill="#0B0C0E" stroke="#3B4252" stroke-width="1.5"/>
+        <circle cx="176" cy="27" r="6" fill="#0B0C0E" stroke="#3B4252" stroke-width="1.5"/>
+        <rect x="136" y="40" width="14" height="82" rx="4" fill="#17191C"/>
+        <path d="M143 122 L116 172 M143 122 L144 176 M143 122 L175 170" stroke="#181A1E" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    const arduinoImgSVG = `
+      <svg viewBox="0 0 200 180" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="180" fill="#EAE6DF"/>
+        <rect x="42" y="45" width="132" height="92" rx="4" fill="#0E6D86" transform="rotate(-6 108 91)"/>
+        <rect x="26" y="54" width="32" height="26" rx="2" fill="#B8C2CC" transform="rotate(-6 42 67)"/>
+        <rect x="28" y="106" width="24" height="20" rx="2" fill="#1F2937" transform="rotate(-6 40 116)"/>
+        <rect x="86" y="90" width="65" height="18" rx="2" fill="#111827" transform="rotate(-6 118 99)"/>
+        <text x="115" y="76" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF" transform="rotate(-6 115 76)">ARDUINO UNO</text>
+        <circle cx="88" cy="64" r="5" fill="#F8FAFC"/>
+        <!-- Fingers holding left -->
+        <path d="M0 10 C32 22 46 38 44 58 C42 74 20 82 0 76 Z" fill="#DDB89C"/>
+      </svg>
+    `;
+
+    const kumpasImgSVG = `
+      <svg viewBox="0 0 200 180" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="180" fill="#D4B78B"/>
+        <line x1="0" y1="45" x2="200" y2="45" stroke="#C5A575" stroke-width="1"/>
+        <line x1="0" y1="115" x2="200" y2="115" stroke="#C5A575" stroke-width="1"/>
+        <!-- Steel ruler bar -->
+        <rect x="52" y="10" width="34" height="165" fill="#A6ADB7" transform="rotate(-6 69 90)"/>
+        <polygon points="0,30 58,28 58,42 18,48" fill="#8C939E"/>
+        <polygon points="0,58 60,55 60,68 22,74" fill="#8C939E"/>
+        <!-- Digital LCD housing -->
+        <rect x="34" y="48" width="96" height="58" rx="6" fill="#B8BEC7" stroke="#525864" stroke-width="2" transform="rotate(84 82 77)"/>
+        <rect x="52" y="56" width="54" height="32" rx="3" fill="#9CA89A" transform="rotate(84 79 72)"/>
+        <text x="79" y="77" text-anchor="middle" font-size="15" font-weight="800" fill="#182018" font-family="monospace" transform="rotate(84 79 72)">10.57</text>
+      </svg>
+    `;
+
+    const monsterClosedSVG = `
+      <svg viewBox="0 0 320 220" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <rect width="320" height="220" fill="#CDB495"/>
+        <!-- Cables -->
+        <path d="M10 30 Q90 60 150 20 T290 40" fill="none" stroke="#18181b" stroke-width="4"/>
+        <!-- Laptop Top Lid -->
+        <polygon points="36,52 284,52 308,162 12,162" fill="#23252A"/>
+        <polygon points="12,162 308,162 302,174 18,174" fill="#15171A"/>
+        <!-- Glowing Green Monster Emblem -->
+        <polygon points="160,92 174,102 168,116 152,116 146,102" fill="#22C55E"/>
+        <polygon points="160,97 167,104 164,111 156,111 153,104" fill="#111827"/>
+      </svg>
+    `;
+
+    const monsterOpenSVG = `
+      <svg viewBox="0 0 240 200" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+        <rect width="240" height="200" fill="#1F242D"/>
+        <!-- Screen -->
+        <rect x="26" y="10" width="188" height="112" rx="4" fill="#111827" stroke="#000" stroke-width="4"/>
+        <rect x="34" y="18" width="172" height="96" fill="#2A3E52"/>
+        <!-- Desktop icons -->
+        <g fill="#E2E8F0" opacity="0.8">
+          <rect x="40" y="24" width="10" height="10" rx="1"/><rect x="56" y="24" width="10" height="10" rx="1"/><rect x="72" y="24" width="10" height="10" rx="1"/>
+          <rect x="40" y="40" width="10" height="10" rx="1"/><rect x="56" y="40" width="10" height="10" rx="1"/><rect x="72" y="40" width="10" height="10" rx="1"/>
+          <rect x="40" y="56" width="10" height="10" rx="1"/><rect x="56" y="56" width="10" height="10" rx="1"/>
+        </g>
+        <!-- Red Backlit Keyboard -->
+        <polygon points="26,122 214,122 232,190 8,190" fill="#18191C"/>
+        <polygon points="34,132 206,132 216,164 24,164" fill="#27272A" stroke="#EF4444" stroke-width="1"/>
+        <rect x="92" y="168" width="56" height="18" rx="2" fill="#27272A" stroke="#3F3F46"/>
+      </svg>
+    `;
+
+    const recepAvatarSVG = `
+      <svg viewBox="0 0 100 100" class="w-full h-full">
+        <rect width="100" height="100" fill="#F3E6D8"/>
+        <ellipse cx="50" cy="54" rx="34" ry="42" fill="#D49B72"/>
+        <!-- Beard & Hair -->
+        <path d="M18 40 C20 12 80 12 82 40 L82 20 L18 20 Z" fill="#1B1410"/>
+        <path d="M18 58 C22 92 78 92 82 58 C78 74 64 82 50 82 C36 82 22 74 18 58 Z" fill="#231914"/>
+        <!-- Unibrow & Eyes -->
+        <path d="M26 37 Q50 32 74 37" stroke="#18110E" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="36" cy="46" rx="5" ry="3.2" fill="#1B1410"/>
+        <ellipse cx="64" cy="46" rx="5" ry="3.2" fill="#1B1410"/>
+        <!-- Nose & Lips -->
+        <path d="M50 44 L47 60 L54 61" stroke="#A66D4B" stroke-width="2" fill="none"/>
+        <path d="M40 72 Q50 75 60 72" stroke="#8C4F3E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    // Inject reusable SVG visuals
+    document.querySelectorAll('[data-mascot]').forEach(el => el.innerHTML = gelengiSVG);
+    document.querySelectorAll('[data-monster-closed]').forEach(el => el.innerHTML = monsterClosedSVG);
+    document.querySelectorAll('[data-monster-open]').forEach(el => el.innerHTML = monsterOpenSVG);
+    document.querySelectorAll('[data-recep-avatar]').forEach(el => {
+      const badge = el.querySelector('span');
+      el.innerHTML = recepAvatarSVG;
+      if (badge) el.appendChild(badge);
+    });
+
+    // 3. Data for Anasayfa (Page 4) and Sohbet Listesi (Page 9)
+    const homeCards = [
+      {
+        id: 'mukavemet',
+        cat: 'Kitap',
+        title: 'Mukavemet Kitabı',
+        rent: '50 ₺',
+        buy: '1000 ₺',
+        svg: mukavemetImgSVG,
+        desc: 'Az kullanılmış,Defosuz İ Beyaz\nMühendislik mukavemet kitabı',
+        seller: 'recebindolabı',
+        likes: 23
+      },
+      {
+        id: 'scanner',
+        cat: 'Teknoloji',
+        title: 'Optik Tarama Cihazı',
+        rent: '250 ₺',
+        buy: null,
+        svg: scannerImgSVG,
+        desc: 'Creality CR-Scan Ferret 3D Tarayıcı, kutulu eksiksiz.',
+        seller: 'muhendis3d',
+        likes: 18
+      },
+      {
+        id: 'arduino',
+        cat: 'Teknoloji',
+        title: 'Arduino Uno R3',
+        rent: '50 ₺',
+        buy: '350 ₺',
+        svg: arduinoImgSVG,
+        desc: 'Arduino Uno ve sensör kabloları sorunsuz çalışıyor.',
+        seller: 'xman',
+        likes: 14
+      },
+      {
+        id: 'kumpas',
+        cat: 'Kırtasiye',
+        title: 'Elektronik Kumpas',
+        rent: '80 ₺',
+        buy: '450 ₺',
+        svg: kumpasImgSVG,
+        desc: 'Paslanmaz çelik dijital kumpas 150mm.',
+        seller: 'mühendisci',
+        likes: 31
+      }
+    ];
+
+    const chatRooms = {
+      kiralik: [
+        {
+          id: 'recep',
+          title: 'Mukavemet kitabı',
+          user: '@recebindolabı',
+          unread: 2,
+          price: '50 ₺',
+          offer: '40₺',
+          listPrice: '50₺',
+          unit: '/Günlük',
+          catLabel: 'Kiralık',
+          svg: mukavemetImgSVG,
+          messages: [
+            { from: 'me', text: 'Merhaba 1 hafta kiralamak istiyorum.' },
+            { from: 'other', text: 'Tabi ki 1 hafta için 350TL' },
+            { from: 'me', text: 'İndirim yapabilir misiniz?' }
+          ]
+        },
+        {
+          id: 'muhendisci',
+          title: 'Elektronik Kumpas',
+          user: '@mühendisci',
+          unread: 1,
+          price: '80 ₺',
+          offer: '70₺',
+          listPrice: '80₺',
+          unit: '/Günlük',
+          catLabel: 'Kiralık',
+          svg: kumpasImgSVG,
+          messages: [
+            { from: 'me', text: 'Selam, kumpası yarın laboratuvar dersi için kiralayabilir miyim?' },
+            { from: 'other', text: 'Selam, evet müsait. Öğlen Mühendislik önünde verebilirim.' }
+          ]
+        },
+        {
+          id: 'xman',
+          title: 'Arduino uno',
+          user: '@xman',
+          unread: 0,
+          price: '50 ₺',
+          offer: '40₺',
+          listPrice: '50₺',
+          unit: '/Günlük',
+          catLabel: 'Kiralık',
+          svg: arduinoImgSVG,
+          messages: [
+            { from: 'me', text: 'Arduino kablosu dahil mi?' },
+            { from: 'other', text: 'Evet USB kablosu ve breadboard kutusunda.' }
+          ]
+        }
+      ],
+      satilik: [
+        {
+          id: 'kumpas_sat',
+          title: 'Elektronik Kumpas',
+          user: '@mühendisci',
+          unread: 1,
+          price: '400 ₺',
+          offer: '400₺',
+          listPrice: '450₺',
+          unit: 'Satılık',
+          catLabel: 'Satılık',
+          svg: kumpasImgSVG,
+          messages: [
+            { from: 'me', text: 'Merhaba, kumpası satın almak istiyorum son fiyat ne olur?' },
+            { from: 'other', text: 'Öğrenci arkadaşa 400₺ olur, yarın teslim edebilirim.' }
+          ]
+        },
+        {
+          id: 'monster_sat',
+          title: 'Monster oyuncu bilgisayarı',
+          user: '@alpersoydan',
+          unread: 0,
+          price: '18.500 ₺',
+          offer: '18.000₺',
+          listPrice: '18.500₺',
+          unit: 'Satılık',
+          catLabel: 'Satılık',
+          svg: monsterClosedSVG,
+          messages: [
+            { from: 'other', text: 'RAM ve SSD durumu nedir, kutusu duruyor mu?' },
+            { from: 'me', text: '32GB RAM, 1TB SSD garantisi devam ediyor.' }
+          ]
+        }
+      ],
+      ev: [
+        {
+          id: 'talas3',
+          title: 'Talasta 3+1 yeni bina',
+          user: '@talas_ev3',
+          unread: 2,
+          price: '3.500 ₺',
+          offer: '3.500₺',
+          listPrice: '3.500₺',
+          unit: '/Aylık',
+          catLabel: 'Ev Paylaşımı',
+          svg: monsterOpenSVG,
+          messages: [
+            { from: 'me', text: 'Selam, 3+1 evdeki boş oda için yazmıştım. Tramvaya yakın mı?' },
+            { from: 'other', text: 'Selam, tramvay durağına 3 dk mesafede. Akşam gelip odayı görebilirsin.' }
+          ]
+        },
+        {
+          id: 'talas1',
+          title: 'Talasta 1+1 Öğrenci evi',
+          user: '@mezun_ogrenci',
+          unread: 0,
+          price: '6.000 ₺',
+          offer: '6.000₺',
+          listPrice: '6.000₺',
+          unit: '/Aylık',
+          catLabel: 'Ev Paylaşımı',
+          svg: monsterClosedSVG,
+          messages: [
+            { from: 'me', text: 'Eşyalarla birlikte mi devrediyorsunuz?' },
+            { from: 'other', text: 'Evet beyaz eşya ve mobilyalar dahil devredilecek.' }
+          ]
+        },
+        {
+          id: 'melikgazi',
+          title: 'Melikgazi yurdunda oda değişimi',
+          user: '@yurt_arkadasi',
+          unread: 0,
+          price: 'Ücretsiz',
+          offer: 'Takas',
+          listPrice: 'Oda Değişimi',
+          unit: '',
+          catLabel: 'Ev Paylaşımı',
+          svg: mukavemetImgSVG,
+          messages: [
+            { from: 'me', text: 'Hangi bloktasınız acaba? Ben de aynı bölümdeyim.' },
+            { from: 'other', text: 'B Blok 3. kattayız, müdürlükten değişim yapabiliriz.' }
+          ]
+        }
+      ]
+    };
+
+    let currentS9Tab = 'kiralik';
+    let currentChatRoom = chatRooms.kiralik[0];
+
+    // Render Anasayfa Cards
+    function renderHomeCards(filterCat) {
+      const grid = document.getElementById('s4-cards-grid');
+      if (!grid) return;
+      const list = filterCat === 'all' ? homeCards : homeCards.filter(c => c.cat === filterCat);
+
+      grid.innerHTML = list.map(c => `
+        <div onclick="openDetail('${c.id}')" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden cursor-pointer flex flex-col">
+          <div class="h-44 w-full bg-slate-100 overflow-hidden">${c.svg}</div>
+          <div class="p-2">
+            <div class="text-[14px] font-bold text-slate-900 truncate">${c.title}</div>
+            <div class="flex items-end justify-between gap-1 mt-1.5">
+              <div class="flex items-end gap-1 flex-1">
+                <div>
+                  <div class="text-[8.5px] font-bold text-slate-900 mb-0.5">Kirala</div>
+                  <div class="bg-[#6B65D3] text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 whitespace-nowrap">
+                    <span>${c.rent}</span><span>🤝</span>
+                  </div>
+                </div>
+                ${c.buy ? `
+                <div>
+                  <div class="text-[8.5px] font-bold text-slate-900 mb-0.5">Satın al</div>
+                  <div class="bg-[#6B65D3] text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 whitespace-nowrap">
+                    <span>${c.buy}</span><span>🛒</span>
+                  </div>
+                </div>` : ''}
+              </div>
+              <button onclick="event.stopPropagation(); toggleHeartCard(this)" class="text-[#161365] pb-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterHomeCat(cat) { renderHomeCards(cat); }
+
+    function toggleHeartCard(btn) {
+      const svg = btn.querySelector('svg');
+      if (svg.getAttribute('fill') === 'currentColor') {
+        svg.setAttribute('fill', 'none');
+        btn.classList.remove('text-rose-500');
+        btn.classList.add('text-[#161365]');
+      } else {
+        svg.setAttribute('fill', 'currentColor');
+        btn.classList.add('text-rose-500');
+        btn.classList.remove('text-[#161365]');
+      }
+    }
+
+    function openDetail(id) {
+      const c = homeCards.find(x => x.id === id) || homeCards[0];
+      document.getElementById('s8-photo-art').innerHTML = c.svg;
+      document.getElementById('s8-title').innerText = c.title;
+      document.getElementById('s8-desc').innerText = c.desc;
+      document.getElementById('s8-seller').innerText = c.seller;
+      document.getElementById('s8-like-count').innerText = c.likes;
+      document.getElementById('s8-rent-btn').innerText = c.rent;
+      document.getElementById('s8-buy-btn').innerText = c.buy || '1000 ₺';
+      goScreen('s8');
+    }
+
+    function toggleLikeDetail(btn) {
+      const svg = btn.querySelector('svg');
+      const countEl = document.getElementById('s8-like-count');
+      let n = parseInt(countEl.innerText, 10);
+      if (svg.getAttribute('fill') === 'currentColor') {
+        svg.setAttribute('fill', 'none');
+        btn.classList.remove('text-rose-500');
+        countEl.innerText = n - 1;
+      } else {
+        svg.setAttribute('fill', 'currentColor');
+        btn.classList.add('text-rose-500');
+        countEl.innerText = n + 1;
+      }
+    }
+
+    function toggleFollowBtn(btn) {
+      if (btn.innerText.trim() === 'Takip Et') {
+        btn.innerText = 'Takip Ediliyor';
+        btn.className = 'bg-[#5550C4] text-white font-semibold text-[12px] px-4 py-1.5 rounded-full';
+      } else {
+        btn.innerText = 'Takip Et';
+        btn.className = 'bg-[#ECEBFA] text-slate-900 font-semibold text-[13px] px-5 py-1.5 rounded-full';
+      }
+    }
+
+    // Page 9: Sohbet Listesi
+    function switchS9Tab(tab) {
+      currentS9Tab = tab;
+      ['kiralik', 'satilik', 'ev'].forEach(t => {
+        const el = document.getElementById(`s9-tab-${t}`);
+        if (el) {
+          el.className = t === tab ? 'py-2 bg-white rounded-t-2xl font-medium' : 'py-2 font-medium';
+        }
+      });
+      renderS9List();
+    }
+
+    function renderS9List() {
+      const container = document.getElementById('s9-list');
+      if (!container) return;
+      const rooms = chatRooms[currentS9Tab] || [];
+      container.innerHTML = rooms.map(r => `
+        <div onclick="openSpecificChat('${currentS9Tab}', '${r.id}')" class="bg-gelengi-card rounded-2xl p-2.5 flex items-center gap-3 shadow-sm cursor-pointer relative">
+          <div class="w-16 h-16 rounded-xl overflow-hidden bg-white shrink-0 border border-slate-200">${r.svg}</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-[17px] font-medium text-slate-900 truncate pr-6">${r.title}</div>
+            <div class="text-[12px] text-slate-700 mt-0.5">${r.user}</div>
+            <div class="flex justify-end mt-1.5">
+              <span class="btn-gelengi-navy px-4 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5">
+                <span>${r.price}</span><span>🤝</span>
+              </span>
+            </div>
+          </div>
+          ${r.unread > 0 ? `<span class="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center">${r.unread}</span>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Page 10: Canlı Sohbet
+    function openSpecificChat(cat, id) {
+      const list = chatRooms[cat] || chatRooms.kiralik;
+      currentChatRoom = list.find(r => r.id === id) || list[0];
+
+      document.getElementById('s10-username').innerText = currentChatRoom.user;
+      document.getElementById('s10-thumb').innerHTML = currentChatRoom.svg;
+      document.getElementById('s10-cat').innerText = currentChatRoom.catLabel;
+      document.getElementById('s10-item').innerText = currentChatRoom.title;
+      document.getElementById('s10-list-price').innerHTML = `Liste Fiyatı: <b class="text-[13px]">${currentChatRoom.listPrice}</b> ${currentChatRoom.unit}`;
+      document.getElementById('s10-offer-price').innerHTML = `${currentChatRoom.offer} <span class="text-[10px] font-normal">${currentChatRoom.unit}</span>`;
+
+      renderS10Messages();
+      goScreen('s10');
+    }
+
+    function renderS10Messages() {
+      const box = document.getElementById('s10-messages');
+      if (!box || !currentChatRoom) return;
+      box.innerHTML = currentChatRoom.messages.map(m => `
+        <div class="flex ${m.from === 'me' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[75%] px-4 py-2.5 rounded-2xl text-[13px] leading-snug ${m.from === 'me' ? 'bg-[#E5E3FA] text-slate-900 rounded-br-sm' : 'bg-[#E5E5EA] text-slate-900 rounded-bl-sm'}">
+            ${m.text}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendS10Msg() {
+      const inp = document.getElementById('s10-input');
+      if (!inp || !inp.value.trim()) return;
+      const txt = inp.value.trim();
+      inp.value = '';
+      currentChatRoom.messages.push({ from: 'me', text: txt });
+      renderS10Messages();
+
+      setTimeout(() => {
+        currentChatRoom.messages.push({ from: 'other', text: 'Tamamdır, Erciyes Merkez Kütüphane önünde görüşelim!' });
+        renderS10Messages();
+      }, 650);
+    }
+
+    function sendQuickMsg(txt) {
+      const inp = document.getElementById('s10-input');
+      if (inp) {
+        inp.value = txt;
+        sendS10Msg();
+      }
+    }
+
+    function openOfferPrompt() {
+      const val = prompt('Yeni teklif tutarınızı girin (₺):', '35');
+      if (val) {
+        currentChatRoom.offer = `${val}₺`;
+        document.getElementById('s10-offer-price').innerHTML = `${currentChatRoom.offer} <span class="text-[10px] font-normal">${currentChatRoom.unit}</span>`;
+        currentChatRoom.messages.push({ from: 'me', text: `Yeni Teklif: ${val}₺ gönderildi.` });
+        renderS10Messages();
+      }
+    }
+
+    function confirmOfferInChat() {
+      const btn = document.getElementById('s10-approve-btn');
+      btn.innerText = 'Onaylandı ✓';
+      btn.className = 'bg-emerald-600 text-white px-4 py-1.5 rounded-full text-[13px] font-semibold';
+    }
+
+    // Page 5 Keyboard helpers
+    function typeKey(ch) {
+      const inp = document.getElementById('s5-search-input');
+      if (inp) inp.value += ch.toLowerCase();
+    }
+    function backspaceKey() {
+      const inp = document.getElementById('s5-search-input');
+      if (inp && inp.value.length > 0) inp.value = inp.value.slice(0, -1);
+    }
+    function pickSearchTerm(term) {
+      const inp = document.getElementById('s5-search-input');
+      if (inp) inp.value = term;
+    }
+    function clearSearchHistory() {
+      const el = document.getElementById('search-history-list');
+      if (el) el.innerHTML = '<div class="py-4 text-center text-xs text-slate-400">Geçmiş temizlendi</div>';
+    }
+
+    // Page 17 & 19 Tabs
+    function switchS17Tab(tab) {
+      ['urunlerim', 'gecmis', 'aldiklarim'].forEach(t => {
+        const el = document.getElementById(`s17-tab-${t}`);
+        if (el) el.className = t === tab ? 'py-2 bg-white rounded-t-2xl font-medium' : 'py-2 font-medium';
+      });
+    }
+
+    // Page 18 Tabs
+    function switchS18Tab(tab) {
+      ['tum', 'teklif', 'yorum'].forEach(t => {
+        const el = document.getElementById(`s18-tab-${t}`);
+        if (el) el.className = t === tab ? 'py-2 bg-white rounded-t-2xl font-medium' : 'py-2 font-medium';
+      });
+    }
+
+    // Master Screen Navigation (19 Screens)
+    const screenOrder = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19'];
+    const bottomNavVisibleScreens = ['s4', 's6', 's7', 's9', 's16', 's17', 's19'];
+    const whiteBgStatusScreens = ['s12', 's13', 's14', 's15'];
+    const blackBgStatusScreens = ['s11'];
+
+    let currentScreenId = 's4';
+
+    function goScreen(id) {
+      // Page 19 shares layout with Page 17 but middle tab label is 'Arşiv'
+      if (id === 's19') {
+        document.getElementById('s17-tab-gecmis').innerText = 'Arşiv';
+        id = 's17';
+        currentScreenId = 's19';
+      } else {
+        document.getElementById('s17-tab-gecmis').innerText = 'Geçmiş';
+        currentScreenId = id;
+      }
+
+      document.querySelectorAll('.screen-node').forEach(node => {
+        if (node.id === id) node.classList.remove('hidden');
+        else node.classList.add('hidden');
+      });
+
+      // Bottom Nav bar visibility
+      const nav = document.getElementById('app-bottom-nav');
+      if (nav) {
+        if (bottomNavVisibleScreens.includes(currentScreenId)) nav.classList.remove('hidden');
+        else nav.classList.add('hidden');
+      }
+
+      // Status Bar Styling (White vs Black vs Purple)
+      const sb = document.getElementById('app-status-bar');
+      if (sb) {
+        if (whiteBgStatusScreens.includes(id)) {
+          sb.className = 'h-[34px] px-5 pt-1.5 flex items-center justify-between text-[12px] font-semibold z-40 shrink-0 bg-white text-black';
+        } else if (blackBgStatusScreens.includes(id)) {
+          sb.className = 'h-[34px] px-5 pt-1.5 flex items-center justify-between text-[12px] font-semibold z-40 shrink-0 bg-black text-white';
+        } else if (['s1', 's2', 's3'].includes(id)) {
+          sb.className = 'h-[34px] px-5 pt-1.5 flex items-center justify-between text-[12px] font-semibold z-40 shrink-0 bg-[#5651CB] text-white';
+        } else {
+          sb.className = 'h-[34px] px-5 pt-1.5 flex items-center justify-between text-[12px] font-semibold z-40 shrink-0 bg-[#5550C4] text-white';
+        }
+      }
+
+      // Update selectors & counter
+      const deskSel = document.getElementById('screen-select-desktop');
+      const mobSel = document.getElementById('screen-select-mobile');
+      if (deskSel) deskSel.value = currentScreenId;
+      if (mobSel) mobSel.value = currentScreenId;
+      const idx = screenOrder.indexOf(currentScreenId) + 1;
+      const counter = document.getElementById('screen-counter');
+      if (counter) counter.innerText = `${idx}/19`;
+
+      if (id === 's9') renderS9List();
+    }
+
+    function stepScreen(delta) {
+      let idx = screenOrder.indexOf(currentScreenId) + delta;
+      if (idx < 0) idx = screenOrder.length - 1;
+      if (idx >= screenOrder.length) idx = 0;
+      goScreen(screenOrder[idx]);
+    }
+
+    // Boot
+    renderHomeCards('all');
+    renderS9List();
+    goScreen('s4');
+  </script>
+</body>
+</html>
