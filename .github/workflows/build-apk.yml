@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - master
 
 jobs:
   build-apk:
@@ -26,8 +27,25 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configure Preinstalled Android SDK
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+
+          SDK_MANAGER=$(find "$SDK_ROOT/cmdline-tools" -name "sdkmanager" -type f 2>/dev/null | sort -V | tail -n 1 || true)
+          echo "SDK_ROOT=$SDK_ROOT"
+          echo "SDK_MANAGER=$SDK_MANAGER"
+
+          if [ -n "$SDK_MANAGER" ]; then
+            printf 'y\ny\ny\ny\ny\ny\ny\ny\ny\ny\n' | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+            if [ ! -d "$SDK_ROOT/platforms/android-34" ]; then
+              "$SDK_MANAGER" "platforms;android-34"
+            fi
+            if [ -z "$(ls -A "$SDK_ROOT/build-tools" 2>/dev/null || true)" ]; then
+              "$SDK_MANAGER" "build-tools;34.0.0"
+            fi
+          fi
 
       - name: Prepare Web Assets and Capacitor Android Project
         run: |
@@ -39,12 +57,26 @@ jobs:
           elif [ -f "gelengiden.html" ]; then
             cp gelengiden.html www/index.html
           else
-            echo "Error: index.html not found in repository root or www/"
-            exit 1
+            FOUND_HTML=$(find . -maxdepth 3 -iname "*.html" ! -path "./android/*" ! -path "./node_modules/*" ! -path "./www/*" | head -n 1 || true)
+            if [ -n "$FOUND_HTML" ]; then
+              echo "Found HTML file: $FOUND_HTML"
+              cp "$FOUND_HTML" www/index.html
+            else
+              echo "Error: No HTML file found in repository!"
+              ls -la
+              exit 1
+            fi
           fi
 
           if [ ! -f "package.json" ]; then
-            npm init -y
+            cat << 'EOF' > package.json
+          {
+            "name": "gelengiden-kampuste",
+            "version": "1.0.0",
+            "private": true,
+            "description": "Gelengiden Kampuste"
+          }
+          EOF
           fi
 
           npm install @capacitor/core@^6.2.0 @capacitor/cli@^6.2.0 @capacitor/android@^6.2.0
@@ -67,6 +99,7 @@ jobs:
           fi
 
           npx cap sync android
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
       - name: Generate Test Keystore
         run: |
@@ -84,16 +117,16 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease --no-daemon
 
       - name: Align and Sign Test APK
         run: |
-          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          BUILD_TOOLS_DIR=$(ls -d "$SDK_ROOT"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
           if [ -z "$BUILD_TOOLS_DIR" ]; then
-            printf 'y\ny\ny\ny\ny\n' | sdkmanager "build-tools;34.0.0" "platforms;android-34"
-            BUILD_TOOLS_DIR=$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)
+            echo "Error: Android build-tools not found in $ANDROID_HOME"
+            exit 1
           fi
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
 
           UNSIGNED_APK=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
           if [ -z "$UNSIGNED_APK" ]; then
