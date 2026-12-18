@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -49,10 +50,9 @@ jobs:
 
       - name: Prepare Web Assets and Capacitor Android Project
         run: |
+          rm -rf www
           mkdir -p www
-          if [ -f "www/index.html" ]; then
-            echo "Using existing www/index.html"
-          elif [ -f "index.html" ]; then
+          if [ -f "index.html" ]; then
             cp index.html www/index.html
           elif [ -f "gelengiden.html" ]; then
             cp gelengiden.html www/index.html
@@ -66,6 +66,17 @@ jobs:
               ls -la
               exit 1
             fi
+          fi
+
+          # Moduler CSS ve JS klasorlerini de APK icine kopyala
+          if [ -d "css" ]; then cp -r css www/; fi
+          if [ -d "js" ]; then cp -r js www/; fi
+          if [ -d "assets" ]; then cp -r assets www/; fi
+
+          if [ ! -f "www/css/app.css" ] || [ ! -f "www/js/app.js" ]; then
+            echo "Error: Modular css/ or js/ directory missing in repository root!"
+            ls -la
+            exit 1
           fi
 
           if [ ! -f "package.json" ]; then
@@ -96,6 +107,12 @@ jobs:
 
           if [ ! -d "android" ]; then
             npx cap add android
+          fi
+
+          # Kamera ve galeri secimi icin AndroidManifest izinlerini ekle
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <application|' "$MANIFEST"
           fi
 
           npx cap sync android
