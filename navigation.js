@@ -6,7 +6,7 @@ window.App.ui = window.App.ui || {};
 
 (function () {
   var bottomNavVisibleScreens = ['s4', 's6', 's7', 's9', 's16', 's17', 's19'];
-  var protectedScreens = ['s4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19'];
+  var protectedScreens = ['s4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23'];
   var toastTimer = null;
 
   window.App.state = window.App.state || {
@@ -91,6 +91,18 @@ window.App.ui = window.App.ui || {};
     }
     if (activeId === 's18' && window.App.ui.notifications) {
       window.App.ui.notifications.load();
+    }
+    if (activeId === 's20' && window.App.ui.cart) {
+      window.App.ui.cart.load();
+    }
+    if (activeId === 's21' && window.App.ui.settings) {
+      window.App.ui.settings.render();
+    }
+    if (activeId === 's22' && window.App.ui.account) {
+      window.App.ui.account.load();
+    }
+    if (activeId === 's23' && window.App.ui.support) {
+      window.App.ui.support.load();
     }
     if (hasSession && window.App.ui.notifications) {
       window.App.ui.notifications.refreshBadge();

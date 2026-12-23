@@ -196,6 +196,14 @@ window.App.services = window.App.services || {};
         }
         payload.username = cleanUser;
       }
+      ['phone', 'country', 'city', 'university', 'department', 'preferred_language', 'location_text'].forEach(function (field) {
+        if (typeof updates[field] === 'string') {
+          payload[field] = updates[field].trim();
+        }
+      });
+      if (typeof updates.notifications_enabled === 'boolean') {
+        payload.notifications_enabled = updates.notifications_enabled;
+      }
 
       var res = await client
         .from('profiles')
@@ -211,6 +219,16 @@ window.App.services = window.App.services || {};
         throw res.error;
       }
       return res.data;
+    },
+
+    changePassword: async function (newPassword) {
+      var client = window.App.getSupabase();
+      if (!newPassword || newPassword.length < 6) {
+        throw new Error('Yeni şifreniz en az 6 karakter olmalıdır.');
+      }
+      var res = await client.auth.updateUser({ password: newPassword });
+      if (res.error) throw res.error;
+      return true;
     },
 
     onAuthStateChange: function (handler) {

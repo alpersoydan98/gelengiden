@@ -6,6 +6,19 @@
   <title>GELENGİDEN - Kampüste</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="css/app.css">
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+    #app-shell { width: 100%; height: 100vh; height: 100dvh; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .screen-node { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+    .bg-gelengi-splash { background: linear-gradient(180deg, #5651CB 0%, #443EB8 55%, #342DA1 100%); }
+    .hidden { display: none !important; }
+  </style>
+  <script>
+    window.__appBootErrors = [];
+    window.addEventListener('error', function (e) {
+      if (e && e.message) window.__appBootErrors.push(e.message);
+    });
+  </script>
 </head>
 <body class="bg-white text-slate-900 select-none">
 
@@ -25,7 +38,6 @@
           <div class="w-40 h-56" data-mascot="large"></div>
           <div class="font-gelengi text-[34px] tracking-wide mt-4 text-white">GELENGIDEN</div>
           <div class="text-[15px] font-bold text-white mt-5">Kampüste</div>
-          <div class="text-[11px] text-white/75 mt-8">Devam etmek için dokunun</div>
         </div>
       </div>
 
@@ -102,7 +114,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 <span class="js-bell-dot hidden absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
               </button>
-              <button onclick="goScreen('s17')" class="text-white" aria-label="İlanlarım">
+              <button onclick="goScreen('s20')" class="text-white" aria-label="Sepetim">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
               </button>
             </div>
@@ -252,7 +264,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 <span class="js-bell-dot hidden absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
               </button>
-              <button onclick="goScreen('s17')" class="text-white">
+              <button onclick="goScreen('s20')" class="text-white" aria-label="Sepetim">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
               </button>
             </div>
@@ -269,9 +281,21 @@
             <button onclick="goScreen('s6')" class="py-1.5 rounded-full bg-[#5550C4] text-white text-[12px] font-semibold">İhtiyaç İlanları</button>
             <button onclick="goScreen('s7')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">Ev Paylaşımı</button>
           </div>
-          <div id="s6-list" class="p-3 mt-2">
+          <div class="grid grid-cols-6 gap-1 px-2 pt-3 pb-2 text-center">
+            <button onclick="window.App.ui.feed.loadNeedsFeed('Ev & Yaşam')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#9D98EC] flex items-center justify-center text-[#161365]"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5zm4 7v2m12-2v2"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Ev &amp; Yaşam</span></button>
+            <button onclick="window.App.ui.feed.loadNeedsFeed('Kitap')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Kitap</span></button>
+            <button onclick="window.App.ui.feed.loadNeedsFeed('Kırtasiye')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 11h10v9a1 1 0 01-1 1H8a1 1 0 01-1-1v-9zm1-7l2 7m4-7l-1 7m3-6l-1 6"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Kırtasiye</span></button>
+            <button onclick="window.App.ui.feed.loadNeedsFeed('Teknoloji')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 18h20"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Teknoloji</span></button>
+            <button onclick="window.App.ui.feed.loadNeedsFeed('Giyim')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6a2 2 0 10-2-2c0 1.5 2 2 2 3l-8 5.5a1 1 0 00.5 1.8h15a1 1 0 00.5-1.8L12 7z"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Giyim</span></button>
+            <button onclick="window.App.ui.feed.loadNeedsFeed('all')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#161365]"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Diğer</span></button>
+          </div>
+          <div class="flex items-center justify-between px-3 pt-2 pb-1">
+            <h2 class="text-[17px] font-extrabold text-slate-900">Öne Çıkan İlanlar</h2>
+            <button type="button" onclick="window.App.ui.feed.loadNeedsFeed('all')" class="text-[12px] font-medium text-[#5550C4] flex items-center gap-1">Tümünü Gör <span>→</span></button>
+          </div>
+          <div id="s6-list" class="p-3 space-y-2.5">
             <div class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-4 text-center text-[13px] text-slate-700">
-              İhtiyaç ilanları Aşama 9 ile Supabase üzerinden burada listelenecektir.
+              İhtiyaç ilanları yükleniyor...
             </div>
           </div>
         </div>
@@ -292,7 +316,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 <span class="js-bell-dot hidden absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
               </button>
-              <button onclick="goScreen('s17')" class="text-white">
+              <button onclick="goScreen('s20')" class="text-white" aria-label="Sepetim">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
               </button>
             </div>
@@ -309,9 +333,21 @@
             <button onclick="goScreen('s6')" class="py-1.5 rounded-full bg-[#E5E3FA] text-slate-800 text-[12px] font-medium">İhtiyaç İlanları</button>
             <button onclick="goScreen('s7')" class="py-1.5 rounded-full bg-[#5550C4] text-white text-[12px] font-semibold">Ev Paylaşımı</button>
           </div>
-          <div id="s7-list" class="p-3 mt-2">
+          <div class="grid grid-cols-6 gap-1 px-2 pt-3 pb-2 text-center">
+            <button onclick="window.App.ui.feed.loadHousingFeed('Ev & Yaşam')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#9D98EC] flex items-center justify-center text-[#161365]"><svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5zm4 7v2m12-2v2"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Ev &amp; Yaşam</span></button>
+            <button onclick="window.App.ui.feed.loadHousingFeed('Kitap')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Kitap</span></button>
+            <button onclick="window.App.ui.feed.loadHousingFeed('Kırtasiye')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 11h10v9a1 1 0 01-1 1H8a1 1 0 01-1-1v-9zm1-7l2 7m4-7l-1 7m3-6l-1 6"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Kırtasiye</span></button>
+            <button onclick="window.App.ui.feed.loadHousingFeed('Teknoloji')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 18h20"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Teknoloji</span></button>
+            <button onclick="window.App.ui.feed.loadHousingFeed('Giyim')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#5550C4]"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6a2 2 0 10-2-2c0 1.5 2 2 2 3l-8 5.5a1 1 0 00.5 1.8h15a1 1 0 00.5-1.8L12 7z"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Giyim</span></button>
+            <button onclick="window.App.ui.feed.loadHousingFeed('all')" class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#E3E1FA] flex items-center justify-center text-[#161365]"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div><span class="text-[9.5px] text-slate-700 mt-1 font-medium leading-tight">Diğer</span></button>
+          </div>
+          <div class="flex items-center justify-between px-3 pt-2 pb-1">
+            <h2 class="text-[17px] font-extrabold text-slate-900">Öne Çıkan İlanlar</h2>
+            <button type="button" onclick="window.App.ui.feed.loadHousingFeed('all')" class="text-[12px] font-medium text-[#5550C4] flex items-center gap-1">Tümünü Gör <span>→</span></button>
+          </div>
+          <div id="s7-list" class="p-3 space-y-2.5">
             <div class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-4 text-center text-[13px] text-slate-700">
-              Ev paylaşımı ilanları Aşama 9 ile Supabase üzerinden burada listelenecektir.
+              Ev paylaşımı ilanları yükleniyor...
             </div>
           </div>
         </div>
@@ -333,7 +369,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 <span class="js-bell-dot hidden absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
               </button>
-              <button onclick="goScreen('s17')" class="text-white">
+              <button onclick="goScreen('s20')" class="text-white" aria-label="Sepetim">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
               </button>
             </div>
@@ -401,14 +437,14 @@
           </button>
           <div id="s8-rent-col" class="flex-1 flex flex-col items-center">
             <span class="text-[11px] font-bold text-slate-900 mb-0.5">Kirala</span>
-            <button type="button" onclick="window.App.ui.chat.openFromDetail('rent')" class="btn-gelengi-purple w-full h-9 rounded-full text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-95">
+            <button type="button" onclick="window.App.ui.feed.addToCartFromDetail('kiralik')" class="btn-gelengi-purple w-full h-9 rounded-full text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-95">
               <span id="s8-rent-btn">0 ₺</span>
               <span>🤝</span>
             </button>
           </div>
           <div id="s8-buy-col" class="flex-1 flex flex-col items-center">
             <span class="text-[11px] font-bold text-slate-900 mb-0.5">Satın al</span>
-            <button type="button" onclick="window.App.ui.chat.openFromDetail('buy')" class="btn-gelengi-purple w-full h-9 rounded-full text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-95">
+            <button type="button" onclick="window.App.ui.feed.addToCartFromDetail('satilik')" class="btn-gelengi-purple w-full h-9 rounded-full text-[13px] font-semibold flex items-center justify-center gap-1.5 active:scale-95">
               <span id="s8-buy-btn">0 ₺</span>
               <span>🛒</span>
             </button>
@@ -431,7 +467,7 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 <span class="js-bell-dot hidden absolute top-0 right-0.5 w-2 h-2 bg-amber-400 rounded-full"></span>
               </button>
-              <button onclick="goScreen('s17')" class="text-white">
+              <button onclick="goScreen('s20')" class="text-white" aria-label="Sepetim">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
               </button>
             </div>
@@ -690,104 +726,152 @@
       </div>
 
       <!-- =================================================== -->
-      <!-- EKRAN 13: KIRALAMA GUVENLIGI (TESLIM KANITI YUKLE)  -->
+      <!-- EKRAN 13: KIRALAMA GUVENLIGI (SAYFA 14 - TESLIM YUKLE) -->
       <!-- =================================================== -->
       <div id="s13" class="screen-node absolute inset-0 bg-white safe-top-light flex flex-col overflow-hidden hidden">
-        <div class="px-3 py-2 flex items-center gap-3 shrink-0">
+        <div class="px-3 py-2.5 flex items-center gap-3 shrink-0">
           <button onclick="goScreen('s10')" class="text-2xl font-bold leading-none">‹</button>
-          <span class="text-[18px] font-medium text-slate-900">Kiralama Güvenliği</span>
+          <span class="text-[20px] font-medium text-slate-900">Kiralama Güvenliği</span>
         </div>
-        <div class="flex-1 overflow-y-auto px-4 py-3 space-y-4">
-          <div class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-3.5 text-[12.5px] text-slate-700 leading-relaxed">
-            Ürünü teslim etmeden önce mevcut durumunu gösteren net fotoğraf veya kısa video yükleyin. Kiracı onayladıktan sonra kiralama başlar.
+        <div class="flex-1 overflow-y-auto text-slate-900">
+          <div class="bg-[#E5E3FA] px-3 py-2 text-[12.5px] font-semibold text-[#161365]">
+            Ürünü kullanıcıya vermeden önce çalıştığına dair video çekin
           </div>
+          <div id="s13-status-alert" class="hidden mx-3 mt-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-[11.5px] text-amber-800"></div>
 
           <input id="s13-media-input" type="file" accept="image/*,video/*" capture="environment" multiple class="hidden" onchange="window.App.ui.safety.onHandoverFilesSelected(this.files)">
 
-          <div class="flex items-center justify-between text-[13px] font-semibold text-slate-900">
-            <span>Teslim Görselleri / Videoları</span>
-            <span id="s13-media-count" class="text-[#5550C4]">0/20</span>
+          <div class="px-3 py-2 flex items-center justify-between bg-[#F6F5FD]">
+            <span class="text-[13px] font-bold text-[#161365]">Fotoğraf &amp; Video &nbsp; <span id="s13-media-count" class="font-normal text-slate-800">0/20</span></span>
+            <button type="button" onclick="window.App.ui.safety.triggerHandoverCapture()" class="text-[12px] text-[#5550C4] font-medium">Düzenle</button>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" onclick="window.App.ui.safety.triggerHandoverCapture()" class="h-24 rounded-xl border-2 border-dashed border-[#5550C4]/50 bg-[#F4F3FC] flex flex-col items-center justify-center text-[#5550C4] active:scale-95 transition">
-              <span class="text-2xl leading-none">📷</span>
-              <span class="text-[10.5px] font-semibold mt-1">Fotoğraf / Video</span>
+          <div class="grid grid-cols-3 gap-1 px-1 pt-1">
+            <button type="button" onclick="window.App.ui.safety.triggerHandoverCapture()" class="h-24 bg-[#1c1c1e] text-white flex flex-col items-center justify-center text-center p-1 active:opacity-80">
+              <span class="text-2xl leading-none mb-1">📷</span>
+              <span class="text-[10.5px] leading-tight">Fotoğraf &amp;<br>Video Çek</span>
             </button>
-            <div id="s13-media-tiles" class="col-span-2 grid grid-cols-2 gap-2.5"></div>
+            <div id="s13-media-tiles" class="col-span-2 grid grid-cols-2 gap-1"></div>
+          </div>
+          <div class="text-center text-[10.5px] text-slate-500 py-1.5">Lütfen en az 2 fotoğraf ekleyin</div>
+
+          <div class="bg-[#E5E3FA] px-3 py-2 text-[12.5px] font-bold text-[#161365]">
+            Belirtmek istediğiniz bir detay var mıdır ?
+          </div>
+          <div class="px-4 py-3">
+            <input id="s13-owner-note" type="text" placeholder="..." class="w-full h-10 rounded-xl border border-slate-300 px-3 text-[13px] text-slate-900 outline-none focus:border-[#5550C4]">
+          </div>
+
+          <div class="bg-[#F1EFFC] px-3 py-2.5 text-[12.5px] text-slate-600 text-center">
+            Kullanıcı onayladıktan sonra kiralama işlemi başlayacak
           </div>
         </div>
-        <div class="p-4 border-t border-slate-100 bg-white shrink-0">
-          <button id="btn-s13-submit" type="button" onclick="window.App.ui.safety.submitHandoverProof()" class="w-full h-11 rounded-full bg-[#5550C4] text-white font-semibold text-[14px] shadow active:scale-98 transition">
+        <div class="bg-[#EFEFFD] px-4 py-3 flex items-center justify-between gap-3 shrink-0">
+          <span class="text-[14px] font-bold text-[#161365]">Kiralanmaya Hazır !</span>
+          <button id="btn-s13-submit" type="button" onclick="window.App.ui.safety.submitHandoverProof()" class="px-7 h-10 rounded-full bg-[#736DDD] text-white font-semibold text-[13.5px] shadow active:scale-95 transition">
             Onaya Gönder
           </button>
         </div>
       </div>
 
       <!-- =================================================== -->
-      <!-- EKRAN 14: KIRALAMA GUVENLIGI (KIRACI ONAYI)         -->
+      <!-- EKRAN 14: KIRALAMA GUVENLIGI (SAYFA 15-16 BEKLEME/ONAY) -->
       <!-- =================================================== -->
       <div id="s14" class="screen-node absolute inset-0 bg-white safe-top-light flex flex-col overflow-hidden hidden">
-        <div class="px-3 py-2 flex items-center gap-3 shrink-0">
+        <div class="px-3 py-2.5 flex items-center gap-3 shrink-0">
           <button onclick="goScreen('s10')" class="text-2xl font-bold leading-none">‹</button>
-          <span class="text-[18px] font-medium text-slate-900">Kiralama Güvenliği</span>
+          <span class="text-[20px] font-medium text-slate-900">Kiralama Güvenliği</span>
         </div>
-        <div class="flex-1 overflow-y-auto px-4 py-3 space-y-4">
-          <div class="flex items-center justify-between text-[13px] font-semibold text-slate-900">
-            <span>Teslim Öncesi Durum Kanıtları</span>
-            <span id="s14-media-count" class="text-[#5550C4]">0/20</span>
+        <div class="flex-1 overflow-y-auto text-slate-900">
+          <div class="bg-[#E5E3FA] px-3 py-2 flex items-center justify-between">
+            <span id="s14-top-strip" class="text-[15px] font-medium text-[#161365]">Kiralayacağınız Ürün</span>
+            <button id="s14-edit-btn" type="button" onclick="window.App.ui.safety.cancelHandoverAsOwner()" class="text-[12px] text-[#5550C4] font-medium hidden">Düzenle</button>
           </div>
-          <div id="s14-media-tiles" class="grid grid-cols-2 gap-2.5 rounded-xl overflow-hidden"></div>
-          <div id="s14-wait-label" class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-3.5 text-[12.5px] text-slate-700 text-center">
-            Kullanıcı onayladıktan sonra kiralama işlemi başlayacak
+          <div class="px-3 py-1.5 flex items-center justify-between bg-[#F8F8FD] text-[12px]">
+            <span class="font-bold text-[#161365]">Fotoğraf &amp; Video <span id="s14-media-count" class="font-normal">0/20</span></span>
+          </div>
+          <div id="s14-media-tiles" class="grid grid-cols-2 gap-1.5 px-3 py-2"></div>
+
+          <div class="bg-[#E5E3FA] px-3 py-1.5 text-[12.5px] font-bold text-[#161365] mt-1">Bilgiler</div>
+          <div class="px-4 py-3">
+            <div id="s14-owner-note" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-[13px] text-slate-600 bg-white">
+              Ek detay belirtilmedi
+            </div>
+          </div>
+
+          <div id="s14-question-text" class="px-4 py-2 text-center text-[13px] font-medium text-[#161365]">
+            Ürünü bu şekilde teslim aldığınızı kabul ediyor musunuz ?
+          </div>
+
+          <div class="py-4 flex justify-center gap-3">
+            <button id="btn-s14-cancel" type="button" onclick="window.App.ui.safety.cancelHandoverAsOwner()" class="px-10 h-10 rounded-full bg-[#DAD6FA] text-[#161365] text-[14px] font-bold hidden">
+              İptal Et
+            </button>
+            <button id="btn-s14-dispute" type="button" onclick="window.App.ui.safety.disputeHandoverAsRenter()" class="px-10 h-10 rounded-full bg-[#DAD6FA] text-[#161365] text-[14px] font-bold hidden">
+              İtiraz Et
+            </button>
           </div>
         </div>
-        <div class="p-4 border-t border-slate-100 bg-white shrink-0">
-          <button id="btn-s14-approve" type="button" onclick="window.App.ui.safety.approveHandoverAsRenter()" class="w-full h-11 rounded-full bg-[#5550C4] text-white font-semibold text-[14px] shadow active:scale-98 transition hidden">
-            Onayla
-          </button>
+        <div class="bg-[#EFEFFD] px-4 py-3 space-y-2.5 shrink-0">
+          <div class="flex items-center justify-between text-[12.5px]">
+            <span class="font-bold text-[#161365]">Onay bekleniyor</span>
+            <span id="s14-wait-label" class="text-[#5550C4] font-medium">Kalan süre 20 dakika</span>
+          </div>
+          <div class="flex justify-end">
+            <button id="btn-s14-approve" type="button" onclick="window.App.ui.safety.approveHandoverAsRenter()" class="px-10 h-10 rounded-full bg-[#736DDD] text-white font-semibold text-[13.5px] shadow active:scale-95 transition hidden">
+              Onayla
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- =================================================== -->
-      <!-- EKRAN 15: KIRALAMA GUVENLIGI (AKTIF & IADE SURECI)  -->
+      <!-- EKRAN 15: KIRALAMA GUVENLIGI (SAYFA 17 AKTIF/IADE)  -->
       <!-- =================================================== -->
       <div id="s15" class="screen-node absolute inset-0 bg-white safe-top-light flex flex-col overflow-hidden hidden">
-        <div class="px-3 py-2 flex items-center gap-3 shrink-0">
+        <div class="px-3 py-2.5 flex items-center gap-3 shrink-0">
           <button onclick="goScreen('s10')" class="text-2xl font-bold leading-none">‹</button>
-          <span class="text-[18px] font-medium text-slate-900">Kiralama Güvenliği</span>
+          <span class="text-[20px] font-medium text-slate-900">Kiralama Güvenliği</span>
         </div>
-        <div class="flex-1 overflow-y-auto px-4 py-3 space-y-4">
-          <div id="s15-status-text" class="bg-[#EFEFFD] border border-indigo-200 rounded-2xl p-3 text-[12.5px] font-medium text-[#161365] text-center">
-            Kiralama aktif. İade ederken fotoğraf/video yükleyin.
+        <div class="flex-1 overflow-y-auto text-slate-900">
+          <div class="bg-[#F6F5FD] px-3 py-2 text-[13px] font-bold text-[#161365]">
+            Fotoğraf &amp; Video &nbsp; <span id="s15-handover-count" class="font-normal text-slate-800">0</span>
+          </div>
+          <div id="s15-handover-tiles" class="grid grid-cols-2 gap-1.5 px-3 py-2"></div>
+
+          <div class="bg-[#EFEFFD] px-3 py-2 text-[12.5px] font-medium text-[#161365]">
+            Ürün sahibi ürünleri size bu şekilde teslim etti
+          </div>
+          <div class="py-3 flex justify-center">
+            <span class="px-8 py-1.5 rounded-full bg-[#736DDD] text-white text-[16px] font-medium inline-flex items-center gap-2">
+              Onaylandı ✓
+            </span>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between text-[12.5px] font-semibold text-slate-800 mb-1.5">
-              <span>İlk Teslim Kanıtları</span>
-              <span><span id="s15-handover-count" class="text-[#5550C4]">0</span> adet</span>
-            </div>
-            <div id="s15-handover-tiles" class="grid grid-cols-2 gap-2.5 rounded-xl overflow-hidden"></div>
+          <div class="bg-[#EFEFFD] px-3 py-2 text-[12.5px] font-medium text-[#161365]">
+            Ürünü teslim etmeden önce fotoğraf ve video yükleyin
+          </div>
+          <input id="s15-media-input" type="file" accept="image/*,video/*" capture="environment" multiple class="hidden" onchange="window.App.ui.safety.onReturnFilesSelected(this.files)">
+          <div class="grid grid-cols-3 gap-1.5 px-2 pt-2">
+            <button type="button" onclick="window.App.ui.safety.triggerReturnCapture()" class="h-24 bg-[#1c1c1e] text-white flex flex-col items-center justify-center text-center p-1 active:opacity-80">
+              <span class="text-2xl leading-none mb-1">📷</span>
+              <span class="text-[10px] leading-tight">Fotoğraf &amp;<br>Video Çek</span>
+            </button>
+            <div id="s15-return-tiles" class="col-span-2 grid grid-cols-2 gap-1.5"></div>
           </div>
 
-          <div>
-            <div class="text-[12.5px] font-semibold text-slate-800 mb-1.5">İade Durum Kanıtları</div>
-            <input id="s15-media-input" type="file" accept="image/*,video/*" capture="environment" multiple class="hidden" onchange="window.App.ui.safety.onReturnFilesSelected(this.files)">
-            <div class="grid grid-cols-3 gap-2.5">
-              <button type="button" onclick="window.App.ui.safety.triggerReturnCapture()" class="h-24 rounded-xl border-2 border-dashed border-[#5550C4]/50 bg-[#F4F3FC] flex flex-col items-center justify-center text-[#5550C4] active:scale-95 transition">
-                <span class="text-2xl leading-none">📷</span>
-                <span class="text-[10.5px] font-semibold mt-1">İade Görseli</span>
-              </button>
-              <div id="s15-return-tiles" class="col-span-2 grid grid-cols-2 gap-2.5"></div>
-            </div>
+          <div class="px-4 pt-3 flex justify-end">
+            <button id="btn-s15-return" type="button" onclick="window.App.ui.safety.submitReturnProof()" class="px-7 h-9 rounded-full bg-[#736DDD] text-white font-semibold text-[13px] shadow active:scale-95 transition hidden">
+              Teslim et
+            </button>
+          </div>
+          <div id="s15-status-text" class="py-4 text-center text-[13px] text-slate-600">
+            Onay bekleniyor ...
           </div>
         </div>
-        <div class="p-4 border-t border-slate-100 bg-white shrink-0 space-y-2">
-          <button id="btn-s15-return" type="button" onclick="window.App.ui.safety.submitReturnProof()" class="w-full h-11 rounded-full bg-[#5550C4] text-white font-semibold text-[14px] shadow active:scale-98 transition hidden">
-            Teslim et
-          </button>
-          <button id="btn-s15-complete" type="button" onclick="window.App.ui.safety.completeReturnAsOwner()" class="w-full h-11 rounded-full bg-emerald-600 text-white font-semibold text-[14px] shadow active:scale-98 transition hidden">
-            İadeyi Onayla
+        <div class="bg-[#EFEFFD] px-4 py-3 flex justify-end shrink-0">
+          <button id="btn-s15-complete" type="button" onclick="window.App.ui.safety.completeReturnAsOwner()" class="px-7 h-10 rounded-full bg-[#736DDD] text-white font-semibold text-[13.5px] shadow active:scale-95 transition hidden">
+            Onaya Gönder
           </button>
         </div>
       </div>
@@ -822,7 +906,7 @@
           </div>
 
           <div class="divide-y divide-indigo-100 text-[15px] text-slate-900">
-            <div onclick="goScreen('s17')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+            <div onclick="goScreen('s17'); window.switchS17Tab('aldiklarim');" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🛒</span>Aldıklarım</div>
               <span class="text-[#5550C4] text-xl">›</span>
             </div>
@@ -838,23 +922,23 @@
               <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">％</span>Tekliflerim</div>
               <span class="text-[#5550C4] text-xl">›</span>
             </div>
-            <div onclick="window.App.ui.auth.openProfileEditModal()" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+            <div onclick="goScreen('s22')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🪪</span>Kişisel Bilgilerim</div>
               <span class="text-[#5550C4] text-xl">›</span>
             </div>
-            <div onclick="window.stageNotice('Ayarlar')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
+            <div onclick="goScreen('s21')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">⚙️</span>Ayarlar</div>
               <span class="text-[#5550C4] text-xl">›</span>
             </div>
-            <div onclick="window.App.ui.auth.openProfileEditModal()" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+            <div onclick="window.App.ui.settings.openPasswordModal()" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🛡️</span>Güvenlik</div>
               <span class="text-[#5550C4] text-xl">›</span>
             </div>
-            <div onclick="window.stageNotice('Müşteri Hizmetleri')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
+            <div onclick="goScreen('s23')" class="bg-white px-5 py-3 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🎧</span>Müşteri Hizmetleri</div>
               <span class="text-[#5550C4] text-xl">›</span>
             </div>
-            <div onclick="window.stageNotice('Geri Bildirim')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
+            <div onclick="window.App.ui.settings.openReportModal('feedback')" class="bg-[#F4F3FC] px-5 py-3 flex items-center justify-between cursor-pointer">
               <div class="flex items-center gap-4"><span class="text-[#5550C4] text-lg">🔄</span>Geri Bildirim Ver</div>
               <span class="text-[#5550C4] text-xl">›</span>
             </div>
@@ -986,6 +1070,326 @@
         </div>
       </div>
 
+      <!-- =================================================== -->
+      <!-- EKRAN 20: SEPETIM (SAYFA 22)                        -->
+      <!-- =================================================== -->
+      <div id="s20" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+        <div class="bg-gelengi-header px-3 pb-0 text-white shrink-0">
+          <div class="flex items-center justify-between pb-1">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="goScreen('s4')" class="text-2xl font-bold pr-1 leading-none">‹</button>
+              <div class="w-8 h-10" data-mascot="small"></div>
+              <span class="font-gelengi text-[19px] tracking-wide">GELENGIDEN</span>
+            </div>
+            <button type="button" onclick="goScreen('s18')" class="relative text-white pr-1" aria-label="Bildirimler">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="js-bell-dot hidden absolute top-0 right-1 w-2 h-2 bg-amber-400 rounded-full"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-center gap-2 pb-2 text-[22px] font-medium">
+            <span>Sepetim</span>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <div class="grid grid-cols-3 bg-[#DBD9F8] rounded-t-2xl text-[12.5px] text-slate-900 overflow-hidden">
+            <button onclick="switchS20Tab('tumu')" id="s20-tab-tumu" class="py-2 bg-white rounded-t-2xl font-medium">Tümü</button>
+            <button onclick="switchS20Tab('satilik')" id="s20-tab-satilik" class="py-2 font-medium">Satılık</button>
+            <button onclick="switchS20Tab('kiralik')" id="s20-tab-kiralik" class="py-2 font-medium">Kiralık</button>
+          </div>
+        </div>
+
+        <div class="px-4 py-3 flex items-center justify-between border-b border-slate-100 shrink-0">
+          <div class="flex items-center gap-2 text-[17px] font-medium text-[#161365]">
+            <span class="px-2 py-0.5 rounded bg-[#161365] text-white text-[12px] font-bold">%</span>
+            <span id="s20-coupon-badge">Kuponlarım</span>
+          </div>
+          <button type="button" onclick="window.App.ui.cart.promptCoupon()" class="text-[12px] font-medium text-slate-800 flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-[#161365] text-white flex items-center justify-center text-[13px] font-bold">+</span>
+            Kupon kodu ekle
+          </button>
+        </div>
+
+        <div id="s20-list" class="flex-1 overflow-y-auto p-3 space-y-3 mobile-scroll pb-24"></div>
+
+        <div class="p-3 bg-white shrink-0">
+          <div onclick="window.App.ui.cart.checkoutSelected()" class="border border-[#161365] rounded-full px-5 py-2 flex items-center justify-between cursor-pointer active:scale-98 transition">
+            <div>
+              <div class="text-[10.5px] text-slate-600 leading-none">Anlaşmayı Tamamla</div>
+              <div class="text-[18px] font-extrabold text-[#161365] mt-0.5 flex items-center gap-1.5">
+                <span class="text-xs">▼</span>
+                <span id="s20-total">0 ₺</span>
+              </div>
+            </div>
+            <div class="text-[16px] font-bold text-[#161365] flex items-center gap-2">
+              <span>Güvenli Alışveriş</span>
+              <span class="text-lg">▶</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================== -->
+      <!-- EKRAN 21: AYARLAR (SAYFA 23)                        -->
+      <!-- =================================================== -->
+      <div id="s21" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+        <div class="bg-gelengi-header px-3 pb-2 text-white shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="goScreen('s16')" class="text-2xl font-bold pr-1 leading-none">‹</button>
+              <div class="w-8 h-10" data-mascot="small"></div>
+              <span class="font-gelengi text-[19px] tracking-wide">GELENGIDEN</span>
+            </div>
+            <button type="button" onclick="goScreen('s18')" class="relative text-white pr-1" aria-label="Bildirimler">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="js-bell-dot hidden absolute top-0 right-1 w-2 h-2 bg-amber-400 rounded-full"></span>
+            </button>
+          </div>
+          <div class="text-center text-[22px] font-medium pb-1 flex items-center justify-center gap-2">
+            <span>Ayarlar</span> <span>⚙️</span>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto divide-y divide-indigo-100 text-[14.5px] text-[#161365]">
+          <div onclick="goScreen('s22')" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">👤</span><span>Kullanıcı Bilgilerim</span></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="window.App.ui.settings.editLocation()" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">📍</span><div><div>Konum Değiştir</div><div id="s21-loc-preview" class="text-[11px] text-slate-400"></div></div></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="window.App.ui.settings.editLanguage()" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">💬</span><div><div>İletişim Dili Tercihi</div><div id="s21-lang-preview" class="text-[11px] text-slate-400">Türkçe</div></div></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="window.App.ui.settings.toggleNotifications()" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">📢</span><span>Bildirim Tercihleri</span></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="window.App.ui.settings.openPasswordModal()" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">🛡️</span><span>Şifre Değişikliği</span></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="window.App.ui.settings.showKvkk()" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">📄</span><span>Kişisel Verilerin Korunması</span></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="window.App.ui.settings.openReportModal('complaint')" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">⚠️</span><span>Şikayet et</span></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="goScreen('s23')" class="px-5 py-3.5 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+            <div class="flex items-center gap-4"><span class="text-xl">🎧</span><span>Müşteri hizmetleri</span></div>
+            <span class="text-xl">›</span>
+          </div>
+          <div onclick="window.App.ui.auth.handleLogout()" class="px-5 py-3.5 flex items-center gap-4 cursor-pointer active:bg-[#F4F3FC]">
+            <span class="text-xl">↪</span><span>Çıkış yap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================== -->
+      <!-- EKRAN 22: KULLANICI BILGILERIM (SAYFA 24)           -->
+      <!-- =================================================== -->
+      <div id="s22" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+        <div class="bg-gelengi-header px-3 pb-2 text-white shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="goScreen('s16')" class="text-2xl font-bold pr-1 leading-none">‹</button>
+              <div class="w-8 h-10" data-mascot="small"></div>
+              <span class="font-gelengi text-[19px] tracking-wide">GELENGIDEN</span>
+            </div>
+            <button type="button" onclick="goScreen('s18')" class="relative text-white pr-1" aria-label="Bildirimler">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="js-bell-dot hidden absolute top-0 right-1 w-2 h-2 bg-amber-400 rounded-full"></span>
+            </button>
+          </div>
+          <div class="text-center text-[21px] font-medium pb-1 flex items-center justify-center gap-2">
+            <span>Kullanıcı Bilgilerim</span> <span class="text-2xl">👤</span>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto mobile-scroll pb-6">
+          <div class="m-3 bg-gelengi-card rounded-2xl p-4 relative shadow-sm">
+            <button type="button" onclick="goScreen('s21')" class="absolute top-3 right-3 text-xl text-[#161365]">⚙️</button>
+            <div class="flex flex-col items-center">
+              <div class="w-20 h-20 rounded-full border-[4px] border-[#161365] bg-white flex items-center justify-center text-4xl text-[#161365]">👤</div>
+              <div id="s22-card-name" class="text-[15px] font-bold text-[#161365] mt-1.5">Öğrenci</div>
+              <div id="s22-card-username" class="text-[12px] text-slate-600">@kullanici</div>
+            </div>
+            <div class="grid grid-cols-3 text-center mt-3 text-[12px] text-[#161365]">
+              <div><div>Kiralama</div><div id="s22-stat-rentals" class="font-bold mt-0.5">0</div></div>
+              <div><div>Satış</div><div id="s22-stat-sales" class="font-bold mt-0.5">0</div></div>
+              <div><div>Puan</div><div id="s22-stat-rating" class="font-bold mt-0.5">0,0</div></div>
+            </div>
+          </div>
+
+          <div class="text-[13px] text-[#161365]">
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">Ad Soyad</div>
+            <div class="px-4 py-2"><input id="s22-full-name" type="text" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-slate-900 outline-none focus:border-[#5550C4]"></div>
+
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">Kullanıcı Adı</div>
+            <div class="px-4 py-2"><input id="s22-username" type="text" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-slate-900 outline-none focus:border-[#5550C4]"></div>
+
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">E-posta</div>
+            <div class="px-4 py-2"><input id="s22-email" type="text" readonly class="w-full h-9 rounded-lg border border-slate-200 bg-slate-50 px-3 text-slate-500 outline-none"></div>
+
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">Telefon</div>
+            <div class="px-4 py-2"><input id="s22-phone" type="tel" placeholder="05xx xxx xx xx" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-slate-900 outline-none focus:border-[#5550C4]"></div>
+
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">Ülke</div>
+            <div class="px-4 py-2"><input id="s22-country" type="text" placeholder="Seçiniz / Türkiye" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-slate-900 outline-none focus:border-[#5550C4]"></div>
+
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">Şehir</div>
+            <div class="px-4 py-2"><input id="s22-city" type="text" placeholder="Seçiniz / Kayseri" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-slate-900 outline-none focus:border-[#5550C4]"></div>
+
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">Üniversite</div>
+            <div class="px-4 py-2"><input id="s22-university" type="text" placeholder="Seçiniz / Erciyes Üniversitesi" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-slate-900 outline-none focus:border-[#5550C4]"></div>
+
+            <div class="bg-[#DCD9FA] px-4 py-1.5 font-medium">Bölüm</div>
+            <div class="px-4 py-2"><input id="s22-department" type="text" placeholder="Seçiniz / Bölümünüz" class="w-full h-9 rounded-lg border border-slate-300 px-3 text-slate-900 outline-none focus:border-[#5550C4]"></div>
+          </div>
+
+          <div class="px-4 pt-3">
+            <button id="btn-s22-save" type="button" onclick="window.App.ui.account.save()" class="w-full h-11 rounded-full bg-[#5550C4] text-white font-semibold text-[14px] shadow active:scale-98">
+              Bilgileri Kaydet
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================== -->
+      <!-- EKRAN 23: MUSTERI HIZMETLERI (SAYFA 25)             -->
+      <!-- =================================================== -->
+      <div id="s23" class="screen-node absolute inset-0 bg-white flex flex-col overflow-hidden hidden">
+        <div class="bg-gelengi-header px-3 pb-2 text-white shrink-0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="goScreen('s16')" class="text-2xl font-bold pr-1 leading-none">‹</button>
+              <div class="w-8 h-10" data-mascot="small"></div>
+              <span class="font-gelengi text-[19px] tracking-wide">GELENGIDEN</span>
+            </div>
+            <button type="button" onclick="goScreen('s18')" class="relative text-white pr-1" aria-label="Bildirimler">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="js-bell-dot hidden absolute top-0 right-1 w-2 h-2 bg-amber-400 rounded-full"></span>
+            </button>
+          </div>
+          <div class="text-center text-[21px] font-medium pb-1 flex items-center justify-center gap-2">
+            <span>Müşteri Hizmetleri</span> <span>🎧</span>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto mobile-scroll pb-6">
+          <div class="px-4 pt-4 pb-3 space-y-3">
+            <div class="text-center text-[17px] text-[#161365] font-medium">Merhaba, nasıl yardımcı olabiliriz ?</div>
+            <div class="border border-slate-300 rounded-xl h-10 px-3 flex items-center gap-2">
+              <span class="text-[#161365]">🔍</span>
+              <input type="search" oninput="window.App.ui.support.renderFaqs(this.value)" placeholder="Sorununuzu arayın..." class="flex-1 text-[13px] outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div onclick="window.App.ui.support.openTicketModal('canli_destek')" class="border border-slate-300 rounded-xl p-3 flex items-center gap-2.5 cursor-pointer active:bg-[#F4F3FC]">
+                <span class="text-3xl text-[#161365]">🎧</span>
+                <div>
+                  <div class="text-[13px] font-bold text-[#161365]">Canlı Destek</div>
+                  <div class="mt-1 px-2.5 py-0.5 rounded-full bg-[#DCD9FA] text-[#161365] text-[10px] font-semibold inline-block">Hemen Bağlan</div>
+                </div>
+              </div>
+              <div onclick="window.App.ui.support.openTicketModal('genel')" class="border border-slate-300 rounded-xl p-3 flex items-center gap-2.5 cursor-pointer active:bg-[#F4F3FC]">
+                <span class="text-3xl text-[#161365]">📝</span>
+                <div>
+                  <div class="text-[13px] font-bold text-[#161365]">Talep Oluştur</div>
+                  <div class="mt-1 px-2.5 py-0.5 rounded-full bg-[#DCD9FA] text-[#161365] text-[10px] font-semibold inline-block">Yeni Talep</div>
+                </div>
+              </div>
+            </div>
+
+            <div onclick="goScreen('s17'); window.switchS17Tab('aldiklarim');" class="border border-slate-300 rounded-xl px-4 py-3 flex items-center justify-between cursor-pointer active:bg-[#F4F3FC]">
+              <div class="flex items-center gap-3">
+                <span class="text-3xl text-[#161365]">📦</span>
+                <span class="text-[15px] font-bold text-[#161365]">Aktif Alışverişleriniz</span>
+              </div>
+              <span class="text-xl text-[#161365]">›</span>
+            </div>
+          </div>
+
+          <div class="bg-[#DCD9FA] px-4 py-2 flex items-center justify-between text-[#161365] mt-2">
+            <span class="text-[14px] font-bold">Sıkça Sorulan Sorular</span>
+            <button type="button" onclick="window.App.ui.support.renderFaqs('')" class="text-[11.5px] font-medium">Tümünü Gör</button>
+          </div>
+          <div id="s23-faq-list" class="px-4"></div>
+
+          <div class="bg-[#DCD9FA] px-4 py-2 flex items-center justify-between text-[#161365] mt-3">
+            <span class="text-[14px] font-bold">Taleplerim</span>
+            <button type="button" onclick="window.App.ui.support.load()" class="text-[11.5px] font-medium">Tümünü Gör</button>
+          </div>
+          <div id="s23-tickets-list" class="px-4"></div>
+        </div>
+      </div>
+
+      <!-- Ortak Modallar (Sifre Degistir, KVKK, Sikayet/Geri Bildirim, Destek Talebi) -->
+      <div id="s21-password-modal" class="absolute inset-0 bg-black/50 z-50 flex items-center justify-center p-5 hidden">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[17px] font-bold text-[#161365]">Şifre Değişikliği</h3>
+            <button type="button" onclick="window.App.ui.settings.closePasswordModal()" class="text-slate-400 text-xl font-bold">×</button>
+          </div>
+          <input id="s21-new-password" type="password" minlength="6" placeholder="Yeni şifreniz (en az 6 karakter)" class="w-full h-11 rounded-xl border border-indigo-200 px-3 text-[13px] outline-none">
+          <div class="flex gap-2">
+            <button type="button" onclick="window.App.ui.settings.closePasswordModal()" class="flex-1 h-10 rounded-full border border-[#5550C4] text-[#5550C4] text-[13px] font-semibold">İptal</button>
+            <button id="btn-s21-pass-save" type="button" onclick="window.App.ui.settings.submitPasswordChange()" class="flex-1 h-10 rounded-full btn-gelengi-navy text-[13px] font-semibold">Güncelle</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="s21-kvkk-modal" class="absolute inset-0 bg-black/50 z-50 flex items-center justify-center p-5 hidden">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[16px] font-bold text-[#161365]">Kişisel Verilerin Korunması</h3>
+            <button type="button" onclick="window.App.ui.settings.closeKvkk()" class="text-slate-400 text-xl font-bold">×</button>
+          </div>
+          <p class="text-[12.5px] text-slate-600 leading-relaxed">
+            Gelengiden Kampüste verileriniz yalnızca kampüs içi ikinci el alım, satım ve kiralama süreçlerinizi yürütmek için Supabase güvenlik politikaları (RLS) altında saklanır.
+          </p>
+          <button type="button" onclick="window.App.ui.settings.closeKvkk()" class="w-full h-10 rounded-full btn-gelengi-navy text-[13px] font-semibold">Anladım</button>
+        </div>
+      </div>
+
+      <div id="report-modal" class="absolute inset-0 bg-black/50 z-50 flex items-center justify-center p-5 hidden">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="report-modal-title" class="text-[17px] font-bold text-[#161365]">Şikayet Bildir</h3>
+            <button type="button" onclick="window.App.ui.settings.closeReportModal()" class="text-slate-400 text-xl font-bold">×</button>
+          </div>
+          <textarea id="report-modal-text" rows="3" placeholder="Görüş veya şikayetinizi detaylı yazın..." class="w-full rounded-xl border border-indigo-200 p-3 text-[13px] outline-none resize-none"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="window.App.ui.settings.closeReportModal()" class="flex-1 h-10 rounded-full border border-[#5550C4] text-[#5550C4] text-[13px] font-semibold">İptal</button>
+            <button id="btn-report-submit" type="button" onclick="window.App.ui.settings.submitReport()" class="flex-1 h-10 rounded-full btn-gelengi-navy text-[13px] font-semibold">Gönder</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="s23-ticket-modal" class="absolute inset-0 bg-black/50 z-50 flex items-center justify-center p-5 hidden">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[17px] font-bold text-[#161365]">Destek Talebi Oluştur</h3>
+            <button type="button" onclick="window.App.ui.support.closeTicketModal()" class="text-slate-400 text-xl font-bold">×</button>
+          </div>
+          <select id="s23-ticket-cat" class="w-full h-10 rounded-xl border border-indigo-200 px-3 text-[13px] outline-none">
+            <option value="genel">Genel Destek</option>
+            <option value="teslimat">Teslimat &amp; Kiralama</option>
+            <option value="iade">İade &amp; Hasar</option>
+            <option value="teknik">Teknik Sorun</option>
+            <option value="canli_destek">Canlı Destek</option>
+          </select>
+          <input id="s23-ticket-subj" type="text" placeholder="Konu başlığı" class="w-full h-10 rounded-xl border border-indigo-200 px-3 text-[13px] outline-none">
+          <textarea id="s23-ticket-msg" rows="3" placeholder="Sorununuzu detaylı anlatın..." class="w-full rounded-xl border border-indigo-200 p-3 text-[13px] outline-none resize-none"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="window.App.ui.support.closeTicketModal()" class="flex-1 h-10 rounded-full border border-[#5550C4] text-[#5550C4] text-[13px] font-semibold">İptal</button>
+            <button id="btn-s23-submit" type="button" onclick="window.App.ui.support.submitTicket()" class="flex-1 h-10 rounded-full btn-gelengi-navy text-[13px] font-semibold">Talep Gönder</button>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- ===================================================== -->
@@ -1036,6 +1440,7 @@
   <script src="js/services/social.service.js"></script>
   <script src="js/services/chat.service.js"></script>
   <script src="js/services/safety-notifications.service.js"></script>
+  <script src="js/services/extensions.service.js"></script>
   <script src="js/ui/assets.js"></script>
   <script src="js/ui/navigation.js"></script>
   <script src="js/ui/auth-ui.js"></script>
@@ -1043,6 +1448,17 @@
   <script src="js/ui/feed-ui.js"></script>
   <script src="js/ui/chat-ui.js"></script>
   <script src="js/ui/safety-notifications-ui.js"></script>
+  <script src="js/ui/extensions-ui.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (!window.App || !window.App.services || !window.App.ui) {
+        var box = document.createElement('div');
+        box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#5651CB;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:sans-serif;';
+        box.innerHTML = '<h2 style="margin:0 0 12px;font-size:20px;">Uygulama Dosyaları Eksik Yüklendi</h2><p style="margin:0;font-size:14px;line-height:1.5;opacity:.95;">APK derlenirken <b>css/</b> veya <b>js/</b> klasörleri dahil edilmemiş. Lütfen GitHub deposunda bu klasörlerin ve güncel <b>.github/workflows/build-apk.yml</b> dosyasının bulunduğundan emin olun.</p>';
+        document.body.appendChild(box);
+      }
+    });
+  </script>
 </body>
 </html>

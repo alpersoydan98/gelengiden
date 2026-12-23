@@ -72,6 +72,12 @@ jobs:
           if [ -d "js" ]; then cp -r js www/; fi
           if [ -d "assets" ]; then cp -r assets www/; fi
 
+          if [ ! -f "www/css/app.css" ] || [ ! -f "www/js/app.js" ]; then
+            echo "Error: Modular css/ or js/ directory missing in repository root!"
+            ls -la
+            exit 1
+          fi
+
           if [ ! -f "package.json" ]; then
             cat << 'EOF' > package.json
           {
