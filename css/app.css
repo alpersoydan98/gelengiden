@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -9,10 +11,11 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: #ffffff;
   color: #0f172a;
   overflow: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 #app-shell {
@@ -23,7 +26,7 @@ body {
 
 /* GELENGIDEN baslik fontu */
 .font-gelengi {
-  font-family: 'Trebuchet MS', 'Comic Sans MS', 'Segoe UI', sans-serif;
+  font-family: 'Nunito', 'Plus Jakarta Sans', 'Noto Sans', 'Roboto', sans-serif;
   letter-spacing: 0.04em;
   font-weight: 800;
 }

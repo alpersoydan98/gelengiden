@@ -11,6 +11,11 @@ window.App.ui = window.App.ui || {};
 
   var feedState = {
     category: 'all',
+    listingType: 'all',
+    condition: 'all',
+    brandQuery: '',
+    minPrice: '',
+    maxPrice: '',
     searchQuery: '',
     items: [],
     favoriteIds: {},
@@ -77,10 +82,21 @@ window.App.ui = window.App.ui || {};
       labelEl.className = feedState.searchQuery ? 'text-[13px] text-slate-900 font-medium truncate' : 'text-[13px] text-slate-400';
     }
     if (!wrap) return;
-    if (feedState.searchQuery || (feedState.category && feedState.category !== 'all')) {
+    var hasExtra =
+      (feedState.listingType && feedState.listingType !== 'all') ||
+      (feedState.condition && feedState.condition !== 'all') ||
+      Boolean(feedState.brandQuery) ||
+      Boolean(feedState.minPrice) ||
+      Boolean(feedState.maxPrice);
+
+    if (feedState.searchQuery || (feedState.category && feedState.category !== 'all') || hasExtra) {
       var parts = [];
-      if (feedState.category !== 'all') parts.push('Kategori: ' + feedState.category);
-      if (feedState.searchQuery) parts.push('Arama: "' + feedState.searchQuery + '"');
+      if (feedState.listingType !== 'all') parts.push(feedState.listingType === 'kiralik' ? 'Kiralık' : 'Satılık');
+      if (feedState.category !== 'all') parts.push(feedState.category);
+      if (feedState.condition !== 'all') parts.push(feedState.condition);
+      if (feedState.brandQuery) parts.push('Marka: ' + feedState.brandQuery);
+      if (feedState.minPrice || feedState.maxPrice) parts.push((feedState.minPrice || '0') + '-' + (feedState.maxPrice || '∞') + '₺');
+      if (feedState.searchQuery) parts.push('"' + feedState.searchQuery + '"');
       wrap.innerHTML =
         '<div class="mx-2.5 mt-2 px-3 py-1.5 rounded-full bg-[#EFEFFD] flex items-center justify-between text-[12px] text-[#161365]">' +
         '<span class="font-medium truncate">' + escapeHtml(parts.join(' • ')) + '</span>' +
@@ -250,10 +266,15 @@ window.App.ui = window.App.ui || {};
       renderSearchChip();
 
       try {
+        var activeTypes = feedState.listingType === 'all' ? ['kiralik', 'satilik'] : [feedState.listingType];
         var results = await Promise.all([
           listingsSvc().getFeedListings({
-            listingTypes: ['kiralik', 'satilik'],
+            listingTypes: activeTypes,
             category: feedState.category,
+            condition: feedState.condition,
+            brandQuery: feedState.brandQuery,
+            minPrice: feedState.minPrice,
+            maxPrice: feedState.maxPrice,
             searchQuery: feedState.searchQuery
           }),
           socialSvc().getMyFavoriteIds()
@@ -279,9 +300,42 @@ window.App.ui = window.App.ui || {};
 
     resetFilters: function () {
       feedState.category = 'all';
+      feedState.listingType = 'all';
+      feedState.condition = 'all';
+      feedState.brandQuery = '';
+      feedState.minPrice = '';
+      feedState.maxPrice = '';
       feedState.searchQuery = '';
       var inp = document.getElementById('s5-search-input');
       if (inp) inp.value = '';
+      this.loadFeed();
+    },
+
+    openFilterModal: function () {
+      var m = document.getElementById('s4-filter-modal');
+      if (!m) return;
+      document.getElementById('flt-type').value = feedState.listingType || 'all';
+      document.getElementById('flt-category').value = feedState.category || 'all';
+      document.getElementById('flt-condition').value = feedState.condition || 'all';
+      document.getElementById('flt-brand').value = feedState.brandQuery || '';
+      document.getElementById('flt-min-price').value = feedState.minPrice || '';
+      document.getElementById('flt-max-price').value = feedState.maxPrice || '';
+      m.classList.remove('hidden');
+    },
+
+    closeFilterModal: function () {
+      var m = document.getElementById('s4-filter-modal');
+      if (m) m.classList.add('hidden');
+    },
+
+    applyFilterModal: function () {
+      feedState.listingType = document.getElementById('flt-type').value || 'all';
+      feedState.category = document.getElementById('flt-category').value || 'all';
+      feedState.condition = document.getElementById('flt-condition').value || 'all';
+      feedState.brandQuery = (document.getElementById('flt-brand').value || '').trim();
+      feedState.minPrice = document.getElementById('flt-min-price').value;
+      feedState.maxPrice = document.getElementById('flt-max-price').value;
+      this.closeFilterModal();
       this.loadFeed();
     },
 

@@ -19,7 +19,7 @@ window.App.services = window.App.services || {};
       var uid = await requireUserId(client);
       var query = client
         .from('cart_items')
-        .select('*, listing:listings(id, title, listing_type, rent_price, sale_price, image_urls), seller:profiles!seller_id(id, username, full_name)')
+        .select('*, listing:listings(id, title, status, listing_type, rent_price, sale_price, image_urls), seller:profiles!seller_id(id, username, full_name)')
         .eq('user_id', uid)
         .eq('status', 'in_cart')
         .order('created_at', { ascending: false });

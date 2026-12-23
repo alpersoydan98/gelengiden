@@ -132,10 +132,21 @@ window.App.ui = window.App.ui || {};
     }
 
     if (!approveBtn) return;
+    approveBtn.onclick = null;
     if (offer.status === 'accepted') {
-      approveBtn.textContent = 'Onaylandı ✓';
-      approveBtn.disabled = true;
-      approveBtn.className = 'bg-emerald-600 text-white px-4 py-1.5 rounded-full text-[13px] font-semibold';
+      var isRental = state.activeConv && state.activeConv.listing && state.activeConv.listing.listing_type === 'kiralik';
+      if (isRental) {
+        approveBtn.textContent = '🛡️ Güvenlik Ekranı';
+        approveBtn.disabled = false;
+        approveBtn.className = 'bg-emerald-600 text-white px-3.5 py-1.5 rounded-full text-[12px] font-semibold active:scale-95';
+        approveBtn.onclick = function () {
+          if (window.App.ui.safety) window.App.ui.safety.openFromActiveChat();
+        };
+      } else {
+        approveBtn.textContent = 'Onaylandı ✓';
+        approveBtn.disabled = true;
+        approveBtn.className = 'bg-emerald-600 text-white px-4 py-1.5 rounded-full text-[13px] font-semibold';
+      }
     } else if (offer.proposed_by === uid) {
       approveBtn.textContent = 'Karşı Onay Bekliyor';
       approveBtn.disabled = true;
@@ -144,6 +155,7 @@ window.App.ui = window.App.ui || {};
       approveBtn.textContent = 'Onayla';
       approveBtn.disabled = false;
       approveBtn.className = 'btn-gelengi-navy px-5 py-1.5 rounded-full text-[13px] font-semibold active:scale-95';
+      approveBtn.onclick = function () { window.App.ui.chat.acceptCurrentOffer(); };
     }
   }
 
@@ -318,8 +330,19 @@ window.App.ui = window.App.ui || {};
             }
           },
           function (offerRow) {
+            var prevStatus = state.latestOffer ? state.latestOffer.status : null;
             state.latestOffer = offerRow;
             renderOfferHeader();
+            if (
+              prevStatus !== 'accepted' &&
+              offerRow && offerRow.status === 'accepted' &&
+              state.activeConv && state.activeConv.listing &&
+              state.activeConv.listing.listing_type === 'kiralik' &&
+              window.App.ui.safety
+            ) {
+              ui().showToast('Kiralama teklifi onaylandı! Kiralama Güvenliği açılıyor...', 'success');
+              window.App.ui.safety.openFromActiveChat();
+            }
           }
         );
       } catch (err) {
@@ -406,7 +429,13 @@ window.App.ui = window.App.ui || {};
         var accepted = await chatSvc().acceptOffer(state.latestOffer.id, state.activeConv.id);
         state.latestOffer = accepted;
         renderOfferHeader();
-        ui().showToast('Teklif onaylandı! El sıkışma sayacınız güncellendi.', 'success');
+        var listing = state.activeConv.listing || {};
+        if (listing.listing_type === 'kiralik' && window.App.ui.safety) {
+          ui().showToast('Kiralama teklifi onaylandı! Kiralama Güvenliği açılıyor...', 'success');
+          await window.App.ui.safety.openFromActiveChat();
+        } else {
+          ui().showToast('Satış onaylandı ve ilan listeden kaldırıldı ✓', 'success');
+        }
       } catch (err) {
         ui().showToast(err.message || 'Teklif onaylanamadı.', 'error');
       }

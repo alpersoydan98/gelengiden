@@ -273,6 +273,7 @@ window.App.ui = window.App.ui || {};
       setRadioValue('s12-type', 'kiralik');
       updatePriceInputsVisibility();
       renderPhotoUi();
+      if (this.updateCharCounters) this.updateCharCounters();
 
       var formHeading = document.getElementById('s12-header-title');
       if (formHeading) formHeading.textContent = 'Ürün Bilgileri';
@@ -311,6 +312,7 @@ window.App.ui = window.App.ui || {};
       setRadioValue('s12-type', item.listing_type || 'kiralik');
       updatePriceInputsVisibility();
       renderPhotoUi();
+      if (this.updateCharCounters) this.updateCharCounters();
 
       var formHeading = document.getElementById('s12-header-title');
       if (formHeading) formHeading.textContent = 'İlanı Düzenle';
@@ -395,6 +397,15 @@ window.App.ui = window.App.ui || {};
       updatePriceInputsVisibility();
     },
 
+    updateCharCounters: function () {
+      var tEl = document.getElementById('s12-title');
+      var dEl = document.getElementById('s12-desc');
+      var tCount = document.getElementById('s12-title-count');
+      var dCount = document.getElementById('s12-desc-count');
+      if (tEl && tCount) tCount.textContent = (tEl.value || '').length + '/60';
+      if (dEl && dCount) dCount.textContent = (dEl.value || '').length + '/500';
+    },
+
     saveListing: async function (targetStatus) {
       var title = (document.getElementById('s12-title').value || '').trim();
       var description = (document.getElementById('s12-desc').value || '').trim();
@@ -410,6 +421,14 @@ window.App.ui = window.App.ui || {};
 
       if (title.length < 3) {
         ui().showToast('Lütfen en az 3 karakterlik bir ürün başlığı girin.', 'error');
+        return;
+      }
+      if (title.length > 60) {
+        ui().showToast('Ürün başlığı en fazla 60 karakter olabilir.', 'error');
+        return;
+      }
+      if (description.length > 500) {
+        ui().showToast('Ürün açıklaması en fazla 500 karakter olabilir.', 'error');
         return;
       }
 

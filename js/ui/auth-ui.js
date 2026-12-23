@@ -20,6 +20,17 @@ window.App.ui = window.App.ui || {};
   }
 
   window.App.ui.auth = {
+    togglePasswordVisibility: function (inputId, btn) {
+      var inp = document.getElementById(inputId);
+      if (!inp) return;
+      var show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (btn) {
+        btn.setAttribute('aria-label', show ? 'Şifreyi gizle' : 'Şifreyi göster');
+        btn.textContent = show ? '🙈' : '👁️';
+      }
+    },
+
     renderProfileViews: function () {
       var user = window.App.state.user;
       var profile = window.App.state.profile;

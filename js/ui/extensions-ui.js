@@ -180,17 +180,54 @@ window.App.ui = window.App.ui || {};
     },
 
     checkoutSelected: async function () {
-      var selectedIds = cartState.items.filter(function (x) { return x.selected; }).map(function (x) { return x.id; });
-      if (!selectedIds.length) {
-        ui().showToast('Lütfen en az bir ürün seçin.', 'error');
+      var selectedItems = cartState.items.filter(function (x) { return x.selected; });
+      if (!selectedItems.length) {
+        ui().showToast('Lütfen tamamlamak için en az bir ürün seçin.', 'error');
         return;
       }
+
+      var unavailable = selectedItems.filter(function (x) {
+        return x.listing && x.listing.status && x.listing.status !== 'active';
+      });
+      if (unavailable.length) {
+        ui().showToast('Sepetinizdeki bazı ürünler satıldığı veya kiralandığı için işleme devam edilemiyor.', 'error');
+        await this.load();
+        return;
+      }
+
+      var selectedIds = selectedItems.map(function (x) { return x.id; });
       try {
         await cartSvc().checkoutSelected(selectedIds);
         cartState.appliedCoupon = null;
-        ui().showToast('Anlaşma güvenli alışveriş olarak kaydedildi ✓', 'success');
-        if (window.switchS17Tab) window.switchS17Tab('aldiklarim');
-        ui().goScreen('s17');
+
+        var firstConv = null;
+        if (window.App.services.chat) {
+          for (var i = 0; i < selectedItems.length; i++) {
+            var it = selectedItems[i];
+            var listingObj = it.listing
+              ? Object.assign({}, it.listing, { owner_id: it.seller_id })
+              : { id: it.listing_id, owner_id: it.seller_id, listing_type: it.deal_type };
+            try {
+              var conv = await window.App.services.chat.getOrCreateConversation(listingObj);
+              if (!firstConv) firstConv = conv;
+              var dealDesc = it.deal_type === 'satilik'
+                ? 'Satın alma'
+                : (it.rental_days + ' günlük kiralama');
+              await window.App.services.chat.sendMessage(
+                conv.id,
+                '🛡️ Güvenli Ödeme seçildi (' + dealDesc + ' • ' + Number(it.total_price || 0).toLocaleString('tr-TR') + ' ₺). Ödeme ve teslimat noktasını buradan konuşarak belirleyebiliriz.',
+                'text'
+              );
+            } catch (_convErr) {}
+          }
+        }
+
+        ui().showToast('Güvenli ödeme talebi açıldı! Ödeme ve teslimat için mesajlaşabilirsiniz.', 'success');
+        if (firstConv && window.App.ui.chat && window.App.ui.chat.enterConversation) {
+          await window.App.ui.chat.enterConversation(firstConv);
+        } else {
+          ui().goScreen('s9');
+        }
       } catch (err) {
         ui().showToast(err.message || 'İşlem tamamlanamadı.', 'error');
       }

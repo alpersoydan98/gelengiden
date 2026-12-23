@@ -22,13 +22,13 @@ window.App.services = window.App.services || {};
 
       var row = {
         owner_id: user.id,
-        title: (data.title || '').trim(),
-        description: (data.description || '').trim(),
+        title: (data.title || '').trim().slice(0, 60),
+        description: (data.description || '').trim().slice(0, 500),
         condition: data.condition || 'Az kullanılmış',
         has_defect: Boolean(data.has_defect),
         listing_type: data.listing_type || 'kiralik',
         category: data.category || 'Diğer',
-        brand: (data.brand || '').trim(),
+        brand: (data.brand || '').trim().slice(0, 40),
         rent_price: sanitizePrice(data.rent_price),
         sale_price: sanitizePrice(data.sale_price),
         budget_price: sanitizePrice(data.budget_price),
@@ -54,13 +54,13 @@ window.App.services = window.App.services || {};
       if (!user) throw new Error('Oturum bulunamadı.');
 
       var patch = {
-        title: (data.title || '').trim(),
-        description: (data.description || '').trim(),
+        title: (data.title || '').trim().slice(0, 60),
+        description: (data.description || '').trim().slice(0, 500),
         condition: data.condition || 'Az kullanılmış',
         has_defect: Boolean(data.has_defect),
         listing_type: data.listing_type || 'kiralik',
         category: data.category || 'Diğer',
-        brand: (data.brand || '').trim(),
+        brand: (data.brand || '').trim().slice(0, 40),
         rent_price: sanitizePrice(data.rent_price),
         sale_price: sanitizePrice(data.sale_price),
         budget_price: sanitizePrice(data.budget_price),
@@ -140,6 +140,13 @@ window.App.services = window.App.services || {};
       if (opts.category && opts.category !== 'all') {
         query = query.eq('category', opts.category);
       }
+      if (opts.condition && opts.condition !== 'all') {
+        query = query.eq('condition', opts.condition);
+      }
+      if (opts.brandQuery && opts.brandQuery.trim()) {
+        var bq = opts.brandQuery.trim().replace(/[,%()]/g, ' ');
+        query = query.or('brand.ilike.%' + bq + '%,title.ilike.%' + bq + '%');
+      }
       if (opts.searchQuery && opts.searchQuery.trim()) {
         var q = opts.searchQuery.trim().replace(/[,%()]/g, ' ');
         query = query.or('title.ilike.%' + q + '%,description.ilike.%' + q + '%,brand.ilike.%' + q + '%');
@@ -147,7 +154,24 @@ window.App.services = window.App.services || {};
 
       var res = await query;
       if (res.error) throw res.error;
-      return res.data || [];
+      var rows = res.data || [];
+
+      var minP = (opts.minPrice !== '' && opts.minPrice !== null && typeof opts.minPrice !== 'undefined')
+        ? Number(opts.minPrice) : null;
+      var maxP = (opts.maxPrice !== '' && opts.maxPrice !== null && typeof opts.maxPrice !== 'undefined')
+        ? Number(opts.maxPrice) : null;
+
+      if ((minP !== null && !isNaN(minP)) || (maxP !== null && !isNaN(maxP))) {
+        rows = rows.filter(function (it) {
+          var p = it.listing_type === 'satilik'
+            ? Number(it.sale_price || 0)
+            : (it.listing_type === 'ihtiyac' ? Number(it.budget_price || 0) : Number(it.rent_price || it.sale_price || 0));
+          if (minP !== null && !isNaN(minP) && p < minP) return false;
+          if (maxP !== null && !isNaN(maxP) && p > maxP) return false;
+          return true;
+        });
+      }
+      return rows;
     },
 
     getListingDetail: async function (id) {

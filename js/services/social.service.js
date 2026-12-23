@@ -55,11 +55,8 @@ window.App.services = window.App.services || {};
 
       var insRes = await client
         .from('favorites')
-        .upsert(
-          { user_id: uid, listing_id: listingId },
-          { onConflict: 'user_id,listing_id' }
-        );
-      if (insRes.error) throw insRes.error;
+        .insert({ user_id: uid, listing_id: listingId });
+      if (insRes.error && insRes.error.code !== '23505') throw insRes.error;
       return true;
     },
 
@@ -97,11 +94,8 @@ window.App.services = window.App.services || {};
 
       var insRes = await client
         .from('follows')
-        .upsert(
-          { follower_id: uid, following_id: targetUserId },
-          { onConflict: 'follower_id,following_id' }
-        );
-      if (insRes.error) throw insRes.error;
+        .insert({ follower_id: uid, following_id: targetUserId });
+      if (insRes.error && insRes.error.code !== '23505') throw insRes.error;
       return true;
     },
 

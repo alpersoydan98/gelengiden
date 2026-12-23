@@ -1,5 +1,5 @@
 // =========================================================================
-// EKRAN NAVIGASYONU VE BILDIRIM YARDIMCILARI (19 EKRAN KORUNDU)
+// EKRAN NAVIGASYONU, GERI TUSU DESTEGI VE BILDIRIM YARDIMCILARI
 // =========================================================================
 window.App = window.App || {};
 window.App.ui = window.App.ui || {};
@@ -7,7 +7,13 @@ window.App.ui = window.App.ui || {};
 (function () {
   var bottomNavVisibleScreens = ['s4', 's6', 's7', 's9', 's16', 's17', 's19'];
   var protectedScreens = ['s4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23'];
+  var modalIds = [
+    's4-filter-modal', 'profile-edit-modal', 'favorites-modal', 'offers-list-modal',
+    's10-offer-modal', 's21-password-modal', 's21-kvkk-modal', 'report-modal', 's23-ticket-modal'
+  ];
   var toastTimer = null;
+  var screenHistory = [];
+  var handlingPopState = false;
 
   window.App.state = window.App.state || {
     currentScreen: 's1',
@@ -46,8 +52,28 @@ window.App.ui = window.App.ui || {};
     }
   };
 
-  window.App.ui.goScreen = function (id) {
-    // Giris yapilmamis kullaniciyi korunan ekranlar yerine Giris ekranina yonlendir
+  function closeOpenModalIfAny() {
+    for (var i = 0; i < modalIds.length; i++) {
+      var m = document.getElementById(modalIds[i]);
+      if (m && !m.classList.contains('hidden')) {
+        m.classList.add('hidden');
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function pushBrowserState(screenId) {
+    if (handlingPopState) return;
+    try {
+      if (window.history && typeof window.history.pushState === 'function') {
+        window.history.pushState({ screen: screenId }, '', '#/' + screenId);
+      }
+    } catch (_e) {}
+  }
+
+  window.App.ui.goScreen = function (id, options) {
+    var opts = options || {};
     var hasSession = Boolean(window.App.state && window.App.state.session);
     if (protectedScreens.indexOf(id) !== -1 && !hasSession) {
       window.App.ui.showToast('Devam etmek için lütfen giriş yapın.', 'error');
@@ -64,6 +90,16 @@ window.App.ui = window.App.ui || {};
       var tabElReset = document.getElementById('s17-tab-gecmis');
       if (tabElReset) tabElReset.innerText = 'Geçmiş';
       window.App.state.currentScreen = id;
+    }
+
+    if (!opts.skipHistory) {
+      if (id === 's4' && screenHistory.length && ['s1', 's2', 's3'].indexOf(screenHistory[screenHistory.length - 1]) !== -1) {
+        screenHistory = ['s4'];
+      } else if (!screenHistory.length || screenHistory[screenHistory.length - 1] !== id) {
+        screenHistory.push(id);
+        if (screenHistory.length > 30) screenHistory.shift();
+      }
+      pushBrowserState(id);
     }
 
     document.querySelectorAll('.screen-node').forEach(function (node) {
@@ -117,7 +153,8 @@ window.App.ui = window.App.ui || {};
       window.App.ui.auth.renderProfileViews();
     }
     if (activeId === 's17' && window.App.ui.listings) {
-      var targetTab = id === 's19' ? 'gecmis' : 'urunlerim';
+      var targetTab = id === 's19' ? 'gecmis' : (window.App.state.s17RequestedTab || 'urunlerim');
+      window.App.state.s17RequestedTab = null;
       if (typeof window.switchS17Tab === 'function') {
         window.switchS17Tab(targetTab);
       } else {
@@ -126,6 +163,57 @@ window.App.ui = window.App.ui || {};
     }
   };
 
-  // HTML icindeki mevcut onclick="goScreen(...)" cagrilarini koru
+  window.App.ui.goBack = function () {
+    if (closeOpenModalIfAny()) return true;
+
+    if (screenHistory.length > 1) {
+      screenHistory.pop();
+      var prev = screenHistory[screenHistory.length - 1];
+      window.App.ui.goScreen(prev, { skipHistory: true });
+      return true;
+    }
+
+    var curr = window.App.state.currentScreen;
+    var hasSession = Boolean(window.App.state && window.App.state.session);
+    if (hasSession && curr !== 's4') {
+      screenHistory = ['s4'];
+      window.App.ui.goScreen('s4', { skipHistory: true });
+      return true;
+    }
+    return false;
+  };
+
+  // Android / Tarayici geri tusu dinleyicileri
+  window.addEventListener('popstate', function () {
+    handlingPopState = true;
+    try {
+      var handled = window.App.ui.goBack();
+      if (handled) pushBrowserState(window.App.state.currentScreen);
+    } finally {
+      handlingPopState = false;
+    }
+  });
+
+  document.addEventListener('backbutton', function (ev) {
+    if (window.App.ui.goBack()) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (capApp && typeof capApp.addListener === 'function') {
+        capApp.addListener('backButton', function () {
+          var wentBack = window.App.ui.goBack();
+          if (!wentBack && typeof capApp.exitApp === 'function') {
+            capApp.exitApp();
+          }
+        });
+      }
+    } catch (_e) {}
+  });
+
   window.goScreen = window.App.ui.goScreen;
+  window.goBack = window.App.ui.goBack;
 })();
