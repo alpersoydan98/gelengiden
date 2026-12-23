@@ -27,6 +27,12 @@ window.App = window.App || {};
     }
   };
 
+  window.switchS20Tab = function (tab) {
+    if (window.App.ui && window.App.ui.cart) {
+      window.App.ui.cart.switchTab(tab);
+    }
+  };
+
   window.stageNotice = function (stageName) {
     window.App.ui.showToast(stageName + ' özelliği sıradaki aşamada aktif edilecektir.');
   };

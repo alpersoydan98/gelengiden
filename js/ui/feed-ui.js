@@ -197,7 +197,7 @@ window.App.ui = window.App.ui || {};
 
     var owner = item.owner || {};
     document.getElementById('s8-seller').textContent = owner.username ? owner.username : 'kullanici';
-    document.getElementById('s8-seller-verified').textContent = owner.is_verified ? 'Onaylı Öğrenci' : 'Kampüs Üyesi';
+    document.getElementById('s8-seller-verified').textContent = owner.is_verified ? 'Onaylı Kullanıcı' : 'Kampüs Üyesi';
     document.getElementById('s8-seller-stars').innerHTML = renderStarsHtml(owner.rating || 0);
 
     var followBtn = document.getElementById('s8-follow-btn');
@@ -463,12 +463,12 @@ window.App.ui = window.App.ui || {};
       if (modal) modal.classList.add('hidden');
     },
 
-    loadNeedsFeed: async function () {
+    loadNeedsFeed: async function (category) {
       var listEl = document.getElementById('s6-list');
       if (!listEl) return;
       listEl.innerHTML = '<div class="p-4 text-center text-[13px] text-slate-500">İhtiyaç ilanları yükleniyor...</div>';
       try {
-        var rows = await listingsSvc().getFeedListings({ listingTypes: ['ihtiyac'] });
+        var rows = await listingsSvc().getFeedListings({ listingTypes: ['ihtiyac'], category: category || 'all' });
         if (!rows.length) {
           listEl.innerHTML =
             '<div class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-4 text-center text-[13px] text-slate-700 space-y-2">' +
@@ -481,16 +481,22 @@ window.App.ui = window.App.ui || {};
           var budgetTxt = item.budget_price !== null
             ? Number(item.budget_price).toLocaleString('tr-TR') + ' ₺'
             : 'Teklif';
+          var iconSvg = '<svg class="w-10 h-10 text-[#161365]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 11h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5zm4 7v2m12-2v2"/></svg>';
+          if (item.category === 'Kitap') {
+            iconSvg = '<svg class="w-10 h-10 text-[#161365]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>';
+          } else if (item.category === 'Teknoloji') {
+            iconSvg = '<svg class="w-10 h-10 text-[#161365]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 18h20"/></svg>';
+          }
           return (
             '<div onclick="window.App.ui.feed.contactListingOwner(\'' + item.id + '\')" class="bg-gelengi-card rounded-2xl p-2.5 flex items-center gap-2.5 shadow-sm cursor-pointer">' +
-              '<div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center shrink-0 text-2xl text-[#161365]">📢</div>' +
+              '<div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center shrink-0">' + iconSvg + '</div>' +
               '<div class="flex-1 min-w-0">' +
-                '<div class="text-[14px] font-bold text-slate-900 leading-tight truncate">' + escapeHtml(item.title) + '</div>' +
+                '<div class="text-[14.5px] font-bold text-slate-900 leading-tight truncate">' + escapeHtml(item.title) + '</div>' +
                 '<div class="flex items-end justify-between gap-2 mt-1.5">' +
                   '<p class="text-[10.5px] text-slate-800 leading-snug line-clamp-2">' + escapeHtml(item.description || '') + '</p>' +
                   '<div class="text-center shrink-0">' +
                     '<div class="text-[9.5px] text-slate-800 font-medium mb-0.5">Tahmini Bütçe</div>' +
-                    '<div class="btn-gelengi-navy px-3 py-1 rounded-full text-[11px] font-bold">' + escapeHtml(budgetTxt) + '</div>' +
+                    '<div class="btn-gelengi-navy px-3.5 py-1 rounded-full text-[11px] font-bold">' + escapeHtml(budgetTxt) + '</div>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
@@ -502,12 +508,12 @@ window.App.ui = window.App.ui || {};
       }
     },
 
-    loadHousingFeed: async function () {
+    loadHousingFeed: async function (category) {
       var listEl = document.getElementById('s7-list');
       if (!listEl) return;
       listEl.innerHTML = '<div class="p-4 text-center text-[13px] text-slate-500">Ev paylaşımı ilanları yükleniyor...</div>';
       try {
-        var rows = await listingsSvc().getFeedListings({ listingTypes: ['ev_paylasimi'] });
+        var rows = await listingsSvc().getFeedListings({ listingTypes: ['ev_paylasimi'], category: category || 'all' });
         if (!rows.length) {
           listEl.innerHTML =
             '<div class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-4 text-center text-[13px] text-slate-700 space-y-2">' +
@@ -522,7 +528,7 @@ window.App.ui = window.App.ui || {};
             : '';
           return (
             '<div class="bg-gelengi-card rounded-2xl p-3.5 shadow-sm">' +
-              '<div class="text-[15px] font-bold text-slate-900">' + escapeHtml(item.title) + '<span class="text-[12px] font-semibold text-[#5550C4]">' + escapeHtml(rentTxt) + '</span></div>' +
+              '<div class="text-[15.5px] font-bold text-slate-900">' + escapeHtml(item.title) + '<span class="text-[12px] font-semibold text-[#5550C4]">' + escapeHtml(rentTxt) + '</span></div>' +
               '<div class="flex items-end justify-between gap-2 mt-1.5">' +
                 '<p class="text-[11px] text-slate-800 leading-snug">' + escapeHtml(item.description || '') + '</p>' +
                 '<button type="button" onclick="window.App.ui.feed.contactListingOwner(\'' + item.id + '\')" class="btn-gelengi-navy px-4 py-1.5 rounded-full text-[11px] font-semibold shrink-0 active:scale-95">İletişime geç</button>' +
@@ -532,6 +538,24 @@ window.App.ui = window.App.ui || {};
         }).join('');
       } catch (err) {
         listEl.innerHTML = '<div class="p-4 text-center text-[13px] text-rose-600">' + escapeHtml(err.message || 'Yüklenemedi.') + '</div>';
+      }
+    },
+
+    addToCartFromDetail: async function (dealType) {
+      var item = feedState.activeDetail;
+      if (!item || !window.App.services.cart) return;
+      var days = 1;
+      if (dealType === 'kiralik') {
+        var inp = prompt('Kaç günlük kiralamak istersiniz?', '1');
+        if (inp === null) return;
+        days = Math.max(1, parseInt(inp, 10) || 1);
+      }
+      try {
+        await window.App.services.cart.addToCart(item, dealType, days);
+        ui().showToast('Ürün sepetinize eklendi ✓', 'success');
+        ui().goScreen('s20');
+      } catch (err) {
+        ui().showToast(err.message || 'Sepete eklenemedi.', 'error');
       }
     },
 

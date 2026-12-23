@@ -164,10 +164,33 @@ window.App.ui = window.App.ui || {};
     if (!container) return;
 
     if (state.myTab === 'aldiklarim') {
-      container.innerHTML =
-        '<div class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-4 text-center text-[13px] text-slate-700">' +
-        'Satın aldığınız ve kiraladığınız ürünler işlem aşamalarıyla birlikte burada görünecektir.' +
-        '</div>';
+      if (!state.myItems.length) {
+        container.innerHTML =
+          '<div class="bg-[#F4F3FC] border border-indigo-100 rounded-2xl p-4 text-center text-[13px] text-slate-700">' +
+          'Henüz tamamlanmış satın alma veya kiralama işleminiz bulunmuyor.' +
+          '</div>';
+        return;
+      }
+      container.innerHTML = state.myItems.map(function (ord) {
+        var listing = ord.listing || {};
+        var cover = listing.image_urls && listing.image_urls.length ? listing.image_urls[0] : '';
+        var thumb = cover
+          ? '<img src="' + escapeHtml(cover) + '" class="w-20 h-16 rounded-xl object-cover shrink-0 bg-white">'
+          : '<div class="w-20 h-16 rounded-xl bg-white flex items-center justify-center shrink-0 text-lg">📦</div>';
+        var label = ord.deal_type === 'satilik' ? 'Satın Alındı' : (ord.rental_days + ' Gün Kiralandı');
+        return (
+          '<div class="bg-gelengi-card rounded-2xl p-2.5 flex items-center gap-3 shadow-sm">' +
+            thumb +
+            '<div class="flex-1 min-w-0">' +
+              '<div class="text-[14px] font-medium text-slate-900 truncate">' + escapeHtml(listing.title || 'Ürün') + '</div>' +
+              '<div class="flex items-center justify-between gap-1.5 mt-2">' +
+                '<span class="btn-gelengi-navy px-3 py-1 rounded-full text-[11px] font-bold">' + escapeHtml(Number(ord.total_price || 0).toLocaleString('tr-TR')) + ' ₺</span>' +
+                '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-semibold">' + escapeHtml(label) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
       return;
     }
 
@@ -466,12 +489,16 @@ window.App.ui = window.App.ui || {};
     loadMyListings: async function (tabKey) {
       if (tabKey) state.myTab = tabKey;
       var container = document.getElementById('s17-content');
-      if (container && state.myTab !== 'aldiklarim') {
+      if (container) {
         container.innerHTML =
-          '<div class="p-4 text-center text-[13px] text-slate-500">İlanlarınız yükleniyor...</div>';
+          '<div class="p-4 text-center text-[13px] text-slate-500">Yükleniyor...</div>';
       }
       try {
-        if (state.myTab !== 'aldiklarim') {
+        if (state.myTab === 'aldiklarim') {
+          state.myItems = window.App.services.cart
+            ? await window.App.services.cart.getMyPurchases()
+            : [];
+        } else {
           state.myItems = await listingsSvc().getMyListings(state.myTab);
         }
         renderMyListings();
